@@ -49,12 +49,17 @@ async function los() {
 
   /* Auf schmalen Bildschirmen bekommt das Telefon den Platz, den der Text frei lässt. */
   let frei = [];
+  const ring = $('.grossring');
   function messen() {
     const h = rahmen.clientHeight;
     frei = szenen.map((el, i) => {
       const text = $('.text', el);
       return i ? [20, h - 66 - text.offsetHeight - 18] : [text.offsetTop + text.offsetHeight + 22, h - 104];
     });
+    // Der Ring von AMRAP liegt rund um das Telefon und endet über dem Text.
+    const b = rahmen.clientWidth, [o, u] = frei[amrap], mass = Math.max(b / 1440, h / 900);
+    ring.style.setProperty('--ry', `${450 + ((o + u) / 2 - h / 2) / mass}px`);
+    ring.style.setProperty('--rr', `${Math.min(b * 0.42, (u - o) * 0.45) / mass}px`);
     tor.style.height = innerWidth <= 860 ? `${h * 0.87 - frei[0][0] + 8}px` : '';
   }
   function ort(i) {
@@ -78,6 +83,30 @@ async function los() {
     const k = t2 * t2 * (3 - 2 * t2), halb = k * (Math.max(mitte, b - mitte) + 40);
     const oben = misch(h, -halb - 40, Math.pow(t2, 0.75));
     el.style.clipPath = `inset(${oben}px ${b - mitte - halb}px 0 ${mitte - halb}px round ${halb}px ${halb}px 0 0)`;
+  }
+
+  /* Oben und unten schließt die Bühne mit einer Farbe ab, in der auch Safari seine Leisten zeichnet. */
+  const zahl = f => [1, 3, 5].map(i => parseInt(f.slice(i, i + 2), 16));
+  const raender = szenen.map(el => {
+    const w = $('.welt', el);
+    if (!w) return { oben: zahl('#14263A'), unten: zahl('#E9B872') };
+    w.style.setProperty('--rand-oben', w.dataset.oben);
+    w.style.setProperty('--rand-unten', w.dataset.unten);
+    return { oben: zahl(w.dataset.oben), unten: zahl(w.dataset.unten) };
+  });
+  const thema = $('meta[name=theme-color]');
+  let letzte = '';
+  function rand(i, f) {
+    if (!sichtbar) return;
+    if (innerWidth > 1080) { if (letzte) { letzte = ''; document.body.style.background = ''; thema.content = '#14263A'; } return; }
+    const farbe = (seite, k) => `rgb(${raender[i][seite].map((x, n) => Math.round(misch(x, raender[i + 1][seite][n], k)))})`;
+    const oben = farbe('oben', klemme((f - 0.7) / 0.3)), unten = farbe('unten', klemme((f - 0.12) / 0.4));
+    if (oben + unten === letzte) return;
+    letzte = oben + unten;
+    buehne.style.setProperty('--oben', oben);
+    buehne.style.setProperty('--unten', unten);
+    document.body.style.background = oben;
+    thema.content = oben;
   }
 
   function bildmalen(jetzt) {
@@ -114,6 +143,7 @@ async function los() {
     const weg = klemme(s);
     tor.style.transform = `scale(${1 + weg * 1.1})`;
     duenen.forEach((d, n) => { d.style.transform = `translateY(${weg * (n + 1) * 26}px)`; });
+    rand(i, f);
     hinweis.style.opacity = klemme(1 - s * 6) * klemme((jetzt - start - 1200) / 500);
     if (jetztSchirm !== aktiv) {
       aktiv = jetztSchirm;
@@ -128,7 +158,10 @@ async function los() {
   const springen = n => scrollTo({ top: anfang() + (buehne.offsetHeight - rahmen.offsetHeight) * n / LETZTE });
   punkte.forEach((p, n) => p.addEventListener('click', ev => { ev.preventDefault(); springen(n); }));
   $('.start .knopf').addEventListener('click', ev => { ev.preventDefault(); springen(1); });
-  new IntersectionObserver(([x]) => { sichtbar = x.isIntersecting; wecken(); }).observe(rahmen);
+  new IntersectionObserver(([x]) => { sichtbar = x.isIntersecting;
+    if (!sichtbar) { letzte = ''; document.body.style.background = ''; thema.content = '#14263A'; }
+    wecken();
+  }).observe(rahmen);
   new ResizeObserver(() => { t.groesse(); messen(); wecken(); }).observe(rahmen);
   addEventListener('scroll', wecken, { passive: true });
   document.fonts.ready.then(() => { messen(); wecken(); });
