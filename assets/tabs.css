@@ -17,3 +17,14 @@
   .studio nav::-webkit-scrollbar{display:none}
   .studio nav a{flex:none}
 }
+/* Seitenwechsel: die Markierung gleitet zum nächsten Tab, die Seite blendet über */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .studio{view-transition-name:leiste}
+  .studio nav a[aria-current]{view-transition-name:tab}
+  ::view-transition-group(tab){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.8,.25,1);z-index:2}
+  ::view-transition-old(root){animation:.25s ease-in both seite-weg}
+  ::view-transition-new(root){animation:.45s cubic-bezier(.2,.75,.25,1) both seite-da}
+  @keyframes seite-weg{to{opacity:0;transform:scale(.985)}}
+  @keyframes seite-da{from{opacity:0;transform:translateY(28px)}}
+}
