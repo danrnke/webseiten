@@ -11,17 +11,35 @@
 .studio nav a:hover{background:#ffffff1c;text-decoration:none}
 .studio nav a[aria-current]{background:#E9B872;color:#14263A}
 .studio nav img{width:26px;height:26px;border-radius:6.5px;flex:none}
+/* Stand der App: im App Store, kommt bald oder in Arbeit */
+.stand{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:14px;font:600 14px/1.3 Outfit,system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+.stand.da{background:#fff;color:#0B6B34}
+.stand.da::before{content:"";width:5px;height:9px;margin:-3px 2px 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stand.bald{background:#E9B872;color:#14263A}
+.stand.arbeit{box-shadow:inset 0 0 0 1.5px currentColor}
+.studio .stand,.menue{display:none}
+/* Schmal: ein Knopf öffnet die Liste aller Apps. Ohne JavaScript stehen die Tabs untereinander. */
 @media(max-width:1080px){
-  .studio{flex-wrap:wrap;padding-bottom:10px}
-  .studio nav{order:3;flex:0 0 100vw;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);overflow-x:auto;scrollbar-width:none}
-  .studio nav::-webkit-scrollbar{display:none}
-  .studio nav a{flex:none}
+  .studio{position:relative;z-index:20;flex-wrap:wrap;gap:4px 14px}
+  .studio nav{order:3;flex:0 0 100%;flex-wrap:wrap}
+  .mit-menue .menue{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#E9B872;color:#14263A;font:600 17px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+  .menue::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s,margin .25s}
+  .menue[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+  @media(max-width:380px){.studio{gap:4px 10px;font-size:16px}.studio .marke img{width:27px;height:38px;object-fit:cover;object-position:0 0}.mit-menue .menue{padding:0 13px;font-size:16px;gap:7px}}
+  .menue:focus-visible{outline:3px solid #F7EBD8;outline-offset:2px}
+  .mit-menue nav{position:absolute;top:calc(100% - 2px);right:max(5vw,20px);left:max(5vw,20px);max-width:440px;margin-left:auto;display:grid;gap:2px;padding:8px;border-radius:24px;background:#F7EBD8;color:#14263A;box-shadow:0 18px 50px #0007;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:100% 0;transition:opacity .2s,transform .25s cubic-bezier(.2,.75,.25,1),visibility .2s}
+  .mit-menue.offen nav{visibility:visible;opacity:1;transform:none}
+  .mit-menue nav a{min-height:56px;gap:13px;padding:0 12px 0 10px;border-radius:17px;font-size:18px}
+  .mit-menue nav a:hover{background:#14263A12}
+  .mit-menue nav a[aria-current]{background:#14263A1c}
+  .mit-menue nav img{width:36px;height:36px;border-radius:9px}
+  .mit-menue nav .stand{display:inline-flex;margin-left:auto}
 }
 /* Seitenwechsel: die Markierung gleitet zum nächsten Tab, die Seite blendet über */
 @media(prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   .studio{view-transition-name:leiste}
-  .studio nav a[aria-current]{view-transition-name:tab}
+  @media(min-width:1081px){.studio nav a[aria-current]{view-transition-name:tab}}
   ::view-transition-group(tab){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.8,.25,1);z-index:2}
   ::view-transition-old(root){animation:.25s ease-in both seite-weg}
   ::view-transition-new(root){animation:.45s cubic-bezier(.2,.75,.25,1) both seite-da}

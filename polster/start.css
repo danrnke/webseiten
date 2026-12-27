@@ -46,3 +46,5 @@ footer p { margin-top: .5rem; }
   .crop { height: 26rem; padding-top: 2.5rem; }
   .rows { gap: 3.5rem; padding-block: 3.5rem; }
 }
+
+.intro .stand { margin-bottom: 1.25rem; }

@@ -62,9 +62,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offse
 .welt .wagen{transform:translateX(calc(var(--w,0)*900px))}
 .tipp{margin-top:18px;color:#6FB4FF;font-size:18px}
 html:not(.kino) .tipp{display:none}
-#telefon,.punkte{display:none}
+#telefon,.punkte,.kante{display:none}
+.kante{position:absolute;z-index:6;left:0;right:0;height:6px}
+.kante.oben{top:0;background:var(--oben,var(--navy))}
+.kante.unten{bottom:0;background:var(--unten,var(--sand))}
 .kino #buehne{position:relative;height:calc(100svh*7.2)}
-.kino .studio{position:sticky;top:0;z-index:10}
+.kino .studio{z-index:20;position:sticky;top:0}
 .kino .rahmen{position:sticky;top:74px;height:calc(100vh - 74px);height:calc(100svh - 74px);min-height:500px;overflow:hidden;background:var(--navy)}
 .kino .szene,.kino .szene:not(.start){position:static;display:block;padding:0;min-height:0;overflow:visible;background:none}
 .kino .szene>.bild,.kino .buehne{display:none}
@@ -105,14 +108,22 @@ html:not(.kino) .tipp{display:none}
   .kino .studio{position:absolute;inset:0 0 auto;background:linear-gradient(#14263A 60%,#14263A00)}
   .kino .rahmen{top:0;height:100vh;height:100svh}
   .kino .start .text{padding-top:60px}
+  /* Safari färbt Statusleiste und Adressleiste nach den Rändern der Bühne, start.js setzt die Farben */
+  .kino .kante{display:block}
+  .kino #buehne{background:var(--unten,var(--sand))}
+  .kino .welt::before,.kino .welt::after{content:"";position:absolute;inset:0 0 auto;height:90px;background:linear-gradient(var(--rand-oben),transparent)}
+  .kino .welt::after{inset:auto 0 0;height:64px;background:linear-gradient(transparent,var(--rand-unten) 80%)}
 }
 @media(max-width:860px){
   .welt .wagen,.welt .strich{display:none}
   .welt .baender{opacity:.3}
   html:not(.kino) .grossring{opacity:.3}
-  .welt .grossring{transform-origin:720px 300px}
-  .welt .grossring circle{cx:720px;cy:300px;r:250px;stroke-width:46px}
-  .kino .start .text{top:112px;padding-top:0}
+  .welt .grund{transform:translateY(62px)}
+  .welt .grossring{transform-origin:720px var(--ry,300px)}
+  .welt .grossring circle{cx:720px;cy:var(--ry,300px);r:var(--rr,190px);stroke-width:calc(var(--rr,190px)*.17)}
+  .kino .start .text{top:108px;padding-top:0}
+  .name{flex-wrap:wrap}
+  .kino .szene .name{gap:10px}
   .kino .szene .knopf{min-height:48px;padding:0 20px;font-size:16px}
   .kino .szene .wege{gap:8px 18px;font-size:16px}
 }
@@ -132,9 +143,11 @@ html:not(.kino) .tipp{display:none}
 .app li{padding:13px 0;border-top:1px solid rgb(255 255 255/.2);color:rgb(255 255 255/.86)}
 .app li b{font-weight:600;color:#fff}
 .wege{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:30px}
+.store{display:block;margin:3px 0}
+.store img{width:auto;height:48px}
 .wege .knopf{background:#fff;color:#0b1430}
 .wege .knopf:hover{background:var(--cream)}
-.wege a:not(.knopf){display:inline-flex;align-items:center;min-height:44px}
+.wege a:not(.knopf,.store){display:inline-flex;align-items:center;min-height:44px}
 
 .flug{background:linear-gradient(115deg,#0A1E52 10%,#173F96 52%,#5B39B4 100%);padding-bottom:0}
 .flug .text{padding-bottom:clamp(40px,9vw,128px)}
