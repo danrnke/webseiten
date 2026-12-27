@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMRAP by DR — Support</title>
+<meta name="description" content="Help and contact for the iOS app AMRAP by DR.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #14161c; --muted: #5a6270; --rule: #e3e5ea;
+    --accent: #0a5bd3; --card: #f6f7f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0f14; --fg: #e9ebf0; --muted: #98a0b0; --rule: #242832;
+            --accent: #6f9bff; --card: #161a22; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
+  .sprache { text-align: right; font-size: .9rem; margin-bottom: 1.5rem; }
+  .sprache a { color: var(--muted); text-decoration: none; border: 1px solid var(--rule);
+               border-radius: 999px; padding: .3rem .8rem; }
+  .sprache a:hover { border-color: var(--accent); color: var(--accent); }
+  .mark { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+  .mark svg { display: block; border-radius: 22%; flex: none; }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  h1 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+  .sub { color: var(--muted); margin: .5rem 0 0; }
+  .lead { font-size: 1.15rem; line-height: 1.55; margin: 0 0 2.5rem; }
+  h2 { font-size: 1.1rem; letter-spacing: -.01em; margin: 2.25rem 0 .6rem; }
+  h3 { font-size: 1rem; margin: 1.75rem 0 .4rem; }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: .75rem;
+          padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
+  .card p:last-child { margin-bottom: 0; }
+  .links { display: grid; gap: .6rem; }
+  .links a { display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1px solid var(--rule); border-radius: .75rem;
+    padding: 1rem 1.25rem; text-decoration: none; color: var(--fg); }
+  .links a:hover { border-color: var(--accent); }
+  .links .pfeil { color: var(--muted); }
+  footer { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-top: 1.5rem;
+           color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sprache"><a href="support.html">Deutsch</a></div>
+
+<header>
+  <div class="mark">
+    <svg width="52" height="52" viewBox="0 0 1024 1024" fill="none" aria-hidden="true">
+    <rect width="1024" height="1024" fill="#000000"/>
+    <circle cx="512" cy="512" r="346" stroke="rgba(255,255,255,0.10)" stroke-width="104"/>
+    <circle cx="512" cy="512" r="346" stroke="#0A84FF" stroke-width="104" stroke-linecap="round" stroke-dasharray="1522 652" transform="rotate(-90 512 512)"/>
+    <path d="M410 416 C 410 311, 614 311, 614 416" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round"/>
+    <path d="M512 398 C 626 398, 698 486, 698 573 C 698 660, 626 714, 512 714 C 398 714, 326 660, 326 573 C 326 486, 398 398, 512 398 Z" fill="#FFFFFF"/>
+  </svg>
+    <div>
+      <h1>AMRAP by DR</h1>
+      <p class="sub">Support and contact</p>
+    </div>
+  </div>
+</header>
+
+<p>One kettlebell, a fixed time, as many rounds as possible. If something does not work or you are missing something, just write to me.</p>
+
+<div class="card">
+  <p><strong>Contact</strong><br>
+  <a href="mailto:hello@sandtorstudio.com">hello@sandtorstudio.com</a></p>
+  <p style="color: var(--muted); font-size: .92rem; margin-top: .75rem;">I usually reply within a few days.</p>
+</div>
+
+<h2>Common questions</h2>
+
+<h3>How do I change the weight?</h3>
+<p>Tap the row under <em>Weight</em> on the start screen. The app remembers the last one you used, so you only need to touch it when today calls for something else. If your kettlebell is not in the row, tap <em>+</em> at the far right and enter it.</p>
+
+<h3>Can I work in pounds instead of kilograms?</h3>
+<p>Yes, under <em>Settings &rarr; Unit</em>. Weights are always stored in kilograms internally and only converted for display &mdash; so your records survive the switch and stay comparable.</p>
+
+<h3>Do my sessions go into the Health app?</h3>
+<p>Only if you turn it on, under <em>Settings &rarr; Apple Health</em>. iOS then asks for your permission once. The app writes duration and activity type, plus an estimated calorie figure if you have entered your body weight. Estimated means estimated: without a heart-rate sensor, energy burn can only be projected from weight, duration and a published factor for this kind of training.</p>
+
+<h3>What does the "on pace for" number mean during a session?</h3>
+<p>It says how many rounds you will finish with if you hold your current pace. It appears after the first minute and is recalculated on every full minute &mdash; not continuously, so you are not watching a number twitch.</p>
+
+<h3>I was interrupted mid-session &mdash; is everything lost?</h3>
+<p>No. The app quietly saves your progress after every round. When you open it again it asks whether you want to resume. If the clock has run out in the meantime, it offers to record the result.</p>
+
+<h3>Why does the streak count weeks and not days?</h3>
+<p>Because full-body training needs recovery. A daily streak would reward training every single day &mdash; and with this kind of session that leads to injury rather than progress. You set your weekly goal on first launch and can change it any time.</p>
+
+<h3>Why does every weight have its own record?</h3>
+<p>Because otherwise the numbers would not be comparable. Twelve rounds at 12&nbsp;kg and twelve rounds at 20&nbsp;kg are two different performances. Train with a different bell while travelling and your record at home is untouched. The same goes for workouts: each keeps its own records.</p>
+
+<h3>Where is my data stored?</h3>
+<p>On your iPhone only. The app has no account, no server and needs no internet connection. Details in the <a href="privacy-en.html">privacy policy</a>.</p>
+
+<h3>What happens when I switch devices?</h3>
+<p>Because everything is local, your sessions travel with an iPhone backup &mdash; set the new device up from a backup and your history is there. Transfer via an account is planned for a later version.</p>
+
+<h3>The screen goes dark during a session.</h3>
+<p>It should not &mdash; the app keeps the display awake while a session is running. If it happens anyway, please write to me with your iPhone model and iOS version.</p>
+
+<h3>Can I create more than one workout?</h3>
+<p>Yes. Under <em>Workouts</em> you can create as many as you like. Each has its own history and its own records.</p>
+
+<h2>Found something that is wrong?</h2>
+<p>Tell me what you did and what happened. The more precise, the faster it is fixed. A screenshot helps.</p>
+
+<footer>
+  <p><a href="index-en.html">Home</a> &middot; <a href="privacy-en.html">Privacy policy</a> &middot; <a href="imprint-en.html">Legal notice</a></p>
+  <p>Last updated: 26 August 2026</p>
+</footer>
+
+</div>
+</body>
+</html>
