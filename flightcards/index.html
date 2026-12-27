@@ -2,68 +2,104 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flight Cards</title>
-<meta name="title-de" content="Flight Cards – Support">
-<meta name="title-en" content="Flight Cards – Support">
-<meta name="description" content="Flight Cards: Jeder Flug wird zur Sammelkarte. Support und Kontakt.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Cards – Flugbuch und Support</title>
+<meta name="description" content="Flight Cards: Jeder Flug wird zur Sammelkarte. Die App, häufige Fragen und Kontakt.">
+<link rel="canonical" href="https://sandtorstudio.com/flightcards/">
+<link rel="alternate" hreflang="de" href="https://sandtorstudio.com/flightcards/">
+<link rel="alternate" hreflang="en" href="https://sandtorstudio.com/flightcards/index-en.html">
+<meta name="theme-color" content="#14263A">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
-<script src="lang.js"></script>
+<link rel="stylesheet" href="../assets/tabs.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  // Nicht deutsche Browser bekommen die englische Seite, "?lang=de" bleibt deutsch.
+  {
+    let sprache = navigator.language || 'en';
+    try {
+      if (location.search.includes('lang=de')) localStorage.setItem('lang', 'de');
+      sprache = localStorage.getItem('lang') || sprache;
+    } catch {}
+    if (!location.search.includes('lang=de') && !sprache.toLowerCase().startsWith('de')) location.replace('index-en.html' + location.hash);
+  }
+</script>
 </head>
 <body>
-<header class="hero" style="position:relative">
-  <div class="lang"><button data-set="de">DE</button><button data-set="en">EN</button></div>
-  <img src="icon.png" alt="Flight Cards App-Icon">
-  <h1>Flight Cards</h1>
-  <p data-lang="de">Dein Flugbuch als Sammelalbum. Jeder Flug schaltet Karten frei: Flugzeugtypen, einzelne Flieger, Airlines, Länder und Routen.</p>
-  <p data-lang="en">Your flight log as a collector's album. Every flight unlocks cards: aircraft types, individual planes, airlines, countries and routes.</p>
-</header>
-<main>
-  <section class="card" data-lang="de">
-    <h2>Support</h2>
-    <p>Du hast eine Frage, einen Fehler gefunden oder eine Idee? Schreib mir, ich antworte in der Regel innerhalb von ein paar Tagen.</p>
-    <p><a class="btn" href="mailto:hello@sandtorstudio.com?subject=Flight%20Cards">E-Mail schreiben</a></p>
-    <p class="muted">Bitte nenne dein iPhone-Modell und die iOS-Version, wenn es um einen Fehler geht.</p>
-  </section>
-  <section class="card" data-lang="de">
-    <h2>Häufige Fragen</h2>
-    <h3>Brauche ich ein Konto?</h3>
-    <p>Nein. Deine Flüge liegen auf deinem iPhone und in deinem privaten iCloud.</p>
-    <h3>Meine Flüge erscheinen nicht auf dem anderen Gerät.</h3>
-    <p>Prüfe, ob du auf beiden Geräten mit derselben Apple-ID bei iCloud angemeldet bist und iCloud Drive aktiv ist. Den Status siehst du in der App unter Einstellungen.</p>
-    <h3>Kann ich Bordkarten aus Wallet importieren?</h3>
-    <p>Apple erlaubt Apps keinen direkten Zugriff auf Wallet. Mach einfach einen Screenshot der Bordkarte in Wallet und wähle ihn in der App aus, der Barcode wird automatisch gelesen.</p>
-    <h3>Warum fehlt der Flugzeugtyp?</h3>
-    <p>Welches Flugzeug einen Flug geflogen ist, ist nicht immer öffentlich verfügbar. Die App schlägt dir passende Typen aus der Flotte der Airline vor, du kannst ihn jederzeit selbst wählen oder ändern.</p>
-    <h3>Wie lösche ich meine Daten?</h3>
-    <p>Einzelne Flüge löschst du in der Flugdetailansicht. Alle iCloud-Daten entfernst du in den iPhone-Einstellungen unter Apple-ID › iCloud › Speicher verwalten.</p>
-  </section>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="studio">
+  <a class="marke" href="../"><img src="../assets/schriftzug.svg" alt="Sandtor Studio" width="168" height="46"></a>
+  <nav aria-label="Apps">
+    <a href="../flightcards/?lang=de" aria-current="page"><img src="../assets/icon-flightcards.webp" alt="" width="26" height="26">Flight Cards</a>
+    <a href="../amrap/?lang=de"><img src="../assets/icon-amrap.webp" alt="" width="26" height="26">AMRAP</a>
+    <a href="../polster/"><img src="../assets/icon-polster.webp" alt="" width="26" height="26">Polster</a>
+    <a href="../dran/"><img src="../dran/icon.svg" alt="" width="26" height="26">Dran</a>
+    <a href="../motordiary/"><img src="../assets/icon-motordiary.webp" alt="" width="26" height="26">Motordiary</a>
+  </nav>
+  <a href="index-en.html" lang="en" hreflang="en">English</a>
+</div>
+<script src="../assets/tabs.js"></script>
+<main id="inhalt">
+<section class="band app flug">
+  <div class="text">
+    <div class="name"><img src="../assets/icon-flightcards.webp" alt="" width="56" height="56">Flight Cards</div>
+    <h1>Dein Flugbuch als Sammelalbum</h1>
+    <p class="lead">Jeder Flug schaltet Karten frei: Flugzeugtypen, einzelne Flieger, Airlines, Länder und Routen.</p>
+    <ul>
+      <li><b>Bordkarte scannen.</b> Flugnummer, Datum und Strecke füllen sich von selbst.</li>
+      <li><b>Von häufig bis legendär.</b> Ein A320 ist häufig, eine 747 legendär.</li>
+      <li><b>Dein Flugjahr.</b> Weltkarte, Kilometer und Länder auf einen Blick.</li>
+    </ul>
+    <div class="wege">
+      <a class="knopf" href="https://apps.apple.com/de/app/flight-cards/id6821344792">Kostenlos im App Store</a>
+      <a href="#hilfe">Support</a>
+    </div>
+  </div>
+  <div class="faecher">
+    <div class="geraet"><img src="../assets/flightcards-neu.webp" width="660" height="1435" alt="Drei neu freigeschaltete Karten nach einem Flug"></div>
+    <div class="geraet"><img src="../assets/flightcards-karte.webp" width="660" height="1435" alt="Weltkarte mit allen geflogenen Routen"></div>
+    <div class="geraet"><img src="../assets/flightcards-sammlung.webp" width="660" height="1435" alt="Sammlung mit 171 Karten"></div>
+  </div>
+</section>
 
-  <section class="card" data-lang="en">
-    <h2>Support</h2>
-    <p>Got a question, found a bug or have an idea? Drop me a line, I usually reply within a few days.</p>
-    <p><a class="btn" href="mailto:hello@sandtorstudio.com?subject=Flight%20Cards">Send an e-mail</a></p>
-    <p class="muted">For bugs, please include your iPhone model and iOS version.</p>
-  </section>
-  <section class="card" data-lang="en">
-    <h2>FAQ</h2>
-    <h3>Do I need an account?</h3>
-    <p>No. Your flights live on your iPhone and in your private iCloud.</p>
-    <h3>My flights don't show up on my other device.</h3>
-    <p>Make sure both devices are signed in to iCloud with the same Apple ID and iCloud Drive is on. You can see the sync status in the app's Settings.</p>
-    <h3>Can I import boarding passes from Wallet?</h3>
-    <p>Apple doesn't let apps read Wallet directly. Just take a screenshot of the boarding pass in Wallet and pick it in the app, the barcode is read automatically.</p>
-    <h3>Why is the aircraft type missing?</h3>
-    <p>Which plane operated a flight isn't always publicly available. The app suggests types from the airline's fleet, and you can pick or change it any time.</p>
-    <h3>How do I delete my data?</h3>
-    <p>Delete single flights in the flight detail view. To remove all iCloud data, go to iPhone Settings › Apple ID › iCloud › Manage Storage.</p>
-  </section>
+<section class="band mehr">
+  <h2>Was du dabei sammelst</h2>
+  <div class="bilder">
+    <figure><div class="geraet"><img src="../assets/flightcards-typ.webp" width="660" height="1435" loading="lazy" alt=""></div><figcaption>Karten von häufig bis legendär</figcaption></figure>
+    <figure><div class="geraet"><img src="../assets/flightcards-statistik.webp" width="660" height="1435" loading="lazy" alt=""></div><figcaption>Kilometer, Länder und Typen</figcaption></figure>
+    <figure><div class="geraet"><img src="../assets/flightcards-jahr.webp" width="660" height="1435" loading="lazy" alt=""></div><figcaption>Dein Flugjahr als Bild zum Teilen</figcaption></figure>
+  </div>
+</section>
+
+<section class="band hilfe" id="hilfe">
+  <div><h2>Support</h2><p>Du hast eine Frage, einen Fehler gefunden oder eine Idee? Schreib mir, ich antworte in der Regel innerhalb von ein paar Tagen. Bei einem Fehler nenne bitte dein iPhone-Modell und die iOS-Version.</p><a class="post" href="mailto:hello@sandtorstudio.com?subject=Flight%20Cards">hello@sandtorstudio.com</a></div>
+  <div>
+    <details><summary>Brauche ich ein Konto?</summary><p>Nein. Deine Flüge liegen auf deinem iPhone und in deinem privaten iCloud.</p></details>
+    <details><summary>Meine Flüge erscheinen nicht auf dem anderen Gerät.</summary><p>Prüfe, ob du auf beiden Geräten mit derselben Apple-ID bei iCloud angemeldet bist und iCloud Drive aktiv ist. Den Status siehst du in der App unter Einstellungen.</p></details>
+    <details><summary>Kann ich Bordkarten aus Wallet importieren?</summary><p>Apple erlaubt Apps keinen direkten Zugriff auf Wallet. Mach einfach einen Screenshot der Bordkarte in Wallet und wähle ihn in der App aus, der Barcode wird automatisch gelesen.</p></details>
+    <details><summary>Warum fehlt der Flugzeugtyp?</summary><p>Welches Flugzeug einen Flug geflogen ist, ist nicht immer öffentlich verfügbar. Die App schlägt dir passende Typen aus der Flotte der Airline vor, du kannst ihn jederzeit selbst wählen oder ändern.</p></details>
+    <details><summary>Wie lösche ich meine Daten?</summary><p>Einzelne Flüge löschst du in der Flugdetailansicht. Alle iCloud-Daten entfernst du in den iPhone-Einstellungen unter Apple-ID › iCloud › Speicher verwalten.</p></details>
+    <ul class="seiten">
+      <li><a href="privacy.html">Datenschutz</a></li>
+    </ul>
+  </div>
+</section>
 </main>
-<footer>
-  <a href="privacy.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
-  <div style="margin-top:8px">© 2026 Flight Cards</div>
+<footer class="fuss-seite">
+  <a class="marke" href="../"><img src="../assets/schriftzug.svg" alt="Sandtor Studio" width="205" height="56"></a>
+  <nav aria-label="Apps">
+    <a href="../flightcards/?lang=de">Flight Cards</a>
+    <a href="../amrap/?lang=de">AMRAP</a>
+    <a href="../polster/">Polster</a>
+    <a href="../dran/">Dran</a>
+    <a href="../motordiary/">Motordiary</a>
+  </nav>
+  <nav aria-label="Rechtliches">
+    <a href="../impressum.html">Impressum</a>
+    <a href="../datenschutz.html">Datenschutz</a>
+    <a href="mailto:hello@sandtorstudio.com">Kontakt</a>
+  </nav>
+  <small>© 2026 Sandtor Studio</small>
 </footer>
 </body>
 </html>

@@ -1,0 +1,190 @@
+:root{
+  color-scheme:light;
+  --navy:#14263A;--sand:#E9B872;--cream:#F7EBD8;
+  --seite:max(5vw,20px);--innen:max(var(--seite),calc((100vw - 1200px)/2));
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--navy);font:400 18px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px)}
+.app h1{font-size:clamp(38px,5vw,64px)}
+h3{font-size:28px}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.sprung{position:absolute;left:-999px}
+.sprung:focus{left:16px;top:16px;z-index:9;background:#fff;padding:12px 18px}
+
+/* Einstieg: das Tor aus dem Logo steht in den Dünen */
+.start{position:relative;isolation:isolate;overflow:clip;color:var(--cream);
+  background:linear-gradient(var(--navy) 0,#1D3550 55%,#40536A 82%);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3vw;align-items:center;
+  padding:40px var(--innen) 0;min-height:min(790px,calc(100svh - 74px))}
+.start h1{font-size:clamp(42px,5.4vw,76px);line-height:1.01}
+.start .text{padding-bottom:22%}
+.start .text p{margin-top:24px;font-size:21px;max-width:30em;color:#E4DCCF}
+.knopf{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:27px;background:var(--sand);color:var(--navy);font-weight:600;text-decoration:none;transition:background .2s}
+.knopf:hover{background:var(--cream)}
+.start .knopf{margin-top:32px}
+.duenen{position:absolute;inset:auto 0 0;width:100%;height:33%;z-index:-1}
+.buehne{position:relative;align-self:end;aspect-ratio:680/640;width:100%;max-width:680px;margin-inline:auto}
+.buehne .tor{position:absolute;left:20%;bottom:9%;width:60%}
+.buehne .fuss{position:absolute;left:-12%;right:-12%;bottom:0;width:124%;max-width:none;height:18%}
+.buehne .geraet{position:absolute;bottom:4.5%;width:29.5%}
+.buehne .geraet:nth-of-type(1){left:2%}
+.buehne .geraet:nth-of-type(2){right:2%}
+.geraet{--rand:3.2%;padding:var(--rand);background:#0B0D12;border-radius:15.5%/7.4%;box-shadow:0 0 0 1px #59616e,0 30px 50px -18px rgb(8 16 28/.65)}
+.geraet>*{width:100%;border-radius:13%/6.1%;overflow:hidden}
+.geraet img{height:auto}
+
+/* App-Bänder */
+.band{position:relative;overflow:clip;padding:clamp(72px,9vw,128px) var(--innen)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;color:#fff}
+.name{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:500;margin-bottom:26px}
+.name img,.name svg{width:56px;height:56px;border-radius:13px}
+.app .lead{margin-top:20px;font-size:21px;color:rgb(255 255 255/.86)}
+.app ul{list-style:none;margin:28px 0 0;padding:0}
+.app li{padding:13px 0;border-top:1px solid rgb(255 255 255/.2);color:rgb(255 255 255/.86)}
+.app li b{font-weight:600;color:#fff}
+.wege{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:30px}
+.wege .knopf{background:#fff;color:#0b1430}
+.wege .knopf:hover{background:var(--cream)}
+.wege a:not(.knopf){display:inline-flex;align-items:center;min-height:44px}
+
+.flug{background:linear-gradient(115deg,#0A1E52 10%,#173F96 52%,#5B39B4 100%);padding-bottom:0}
+.flug .text{padding-bottom:clamp(40px,9vw,128px)}
+.faecher{position:relative;align-self:end;aspect-ratio:620/640}
+.faecher .geraet{position:absolute;width:44%;top:3%;left:28%;transform-origin:50% 120%}
+.faecher .geraet:nth-child(1){transform:rotate(-13deg)}
+.faecher .geraet:nth-child(2){transform:rotate(13deg)}
+
+.runden{background:#000;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.runden .bild{position:relative;display:grid;justify-items:center;isolation:isolate}
+.runden .ring{position:absolute;z-index:-1;width:min(118%,680px);max-width:none;top:50%;left:50%;translate:-50% -50%}
+.runden .geraet{width:min(330px,78vw)}
+.probier{margin-top:22px;color:#B9C0CC;font-size:16px;background:#000;padding:4px 14px;border-radius:16px}
+
+/* AMRAP-Bildschirm, nachgebaut in Punkten des iPhones (402 breit) */
+.amrap{container-type:inline-size;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",sans-serif;line-height:1.2}
+.amrap .innen{--p:calc(100cqw/402);display:flex;flex-direction:column;align-items:center;height:calc(840*var(--p));padding:calc(18*var(--p)) calc(20*var(--p)) calc(26*var(--p))}
+.amrap .zeile{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:calc(17*var(--p))}
+.amrap .uhr{font-weight:600;padding:0 calc(26*var(--p));height:calc(30*var(--p))}
+.amrap .uhr svg{height:calc(13*var(--p));width:auto}
+.amrap .titel{margin-top:calc(16*var(--p));height:calc(30*var(--p));color:rgb(255 255 255/.55);font-size:calc(14*var(--p))}
+.amrap .titel span{color:#0A84FF;font-size:calc(17*var(--p))}
+.amrap .kreis{position:relative;width:calc(176*var(--p));height:calc(176*var(--p));margin-top:calc(16*var(--p))}
+.amrap .kreis svg{width:100%;height:100%;rotate:-90deg}
+.amrap .kreis div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:calc(13*var(--p));color:rgb(255 255 255/.55)}
+.amrap .kreis b{display:block;color:#fff;font-size:calc(38*var(--p));font-weight:600;font-variant-numeric:tabular-nums}
+.amrap .wort{margin-top:calc(24*var(--p));font-size:calc(13*var(--p));letter-spacing:.05em;color:rgb(255 255 255/.6)}
+.amrap .zahl{font-size:calc(92*var(--p));font-weight:700;line-height:1.08;font-variant-numeric:tabular-nums}
+.amrap .rekord{font-size:calc(15*var(--p));height:calc(32*var(--p));line-height:calc(32*var(--p));padding:0 calc(14*var(--p));border-radius:99px;color:rgb(255 255 255/.55)}
+.amrap .ziel{margin-top:calc(4*var(--p));font-size:calc(15*var(--p));min-height:1.2em;color:rgb(255 255 255/.55)}
+.amrap .neu .zahl{color:#30D158}
+.amrap .neu .rekord{color:#30D158;background:rgb(48 209 88/.16);font-weight:600}
+.amrap .zaehler{display:grid;justify-items:center}
+.amrap button,.amrap .taste{display:grid;place-content:center;justify-items:center;width:100%;border:0;margin:0;padding:0;font:inherit;color:#fff;cursor:pointer;touch-action:manipulation}
+.amrap .gross{margin-top:auto;height:calc(160*var(--p));border-radius:calc(20*var(--p));background:#0A84FF;font-size:calc(22*var(--p));font-weight:600}
+.amrap .gross:active{background:#3E9DFF}
+.amrap .gross:disabled{background:#262628;color:#bbb;cursor:default}
+.amrap .gross i{font:300 calc(46*var(--p))/1 Outfit,sans-serif}
+.amrap .klein{display:flex;gap:calc(12*var(--p));width:100%;margin-top:calc(10*var(--p))}
+.amrap .klein button{height:calc(50*var(--p));border-radius:calc(12*var(--p));background:#1C1C1E;color:rgb(255 255 255/.7);font-size:calc(17*var(--p))}
+
+/* In Arbeit: jede App hinter ihrem eigenen Tor */
+.arbeit{background:var(--cream)}
+.arbeit>p{margin-top:18px;font-size:21px;max-width:34em}
+.tore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:56px}
+.bogen{position:relative;overflow:hidden;aspect-ratio:1/1.18;border-radius:50cqw 50cqw 0 0;border-radius:999px 999px 0 0;display:grid;justify-items:center}
+.bogen .geraet{width:58%;margin-top:27%;align-self:start}
+.dran .bogen{background:#4C6FE7}
+.polster .bogen{background:linear-gradient(135deg,#0E8088 25%,#7D4A4A 60%,#E8642C)}
+.motor .bogen{background:linear-gradient(#6B45EE,#D933A0)}
+.motor .bogen svg{position:absolute;inset:0;width:100%;height:100%}
+.tore a{display:block;text-decoration:none}
+.tore a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+.tore h3{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.tore h3 img{width:44px;height:44px;border-radius:10px}
+
+/* Grundsätze */
+.gilt{background:var(--navy);color:var(--cream)}
+.gilt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin:52px 0 0}
+.gilt dt{text-wrap:balance;font-size:clamp(26px,2.7vw,34px);font-weight:600;letter-spacing:-.015em;color:var(--sand);line-height:1.1}
+.gilt dd{margin:12px 0 0;color:#E4DCCF}
+
+.kontakt{background:var(--sand);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:end}
+.kontakt p{font-size:21px}
+.kontakt .post{display:inline-block;margin-top:26px;font-size:clamp(23px,2.7vw,34px);font-weight:600;letter-spacing:-.015em}
+
+.fuss-seite{background:var(--navy);color:var(--cream);padding:56px var(--innen) 40px;display:flex;flex-wrap:wrap;gap:32px 72px;font-size:17px}
+.fuss-seite .marke{margin-right:auto}
+.fuss-seite .marke img{height:56px;width:auto}
+.fuss-seite nav{display:grid;align-content:start}
+.fuss-seite nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.fuss-seite nav a:hover{text-decoration:underline}
+.fuss-seite small{flex-basis:100%;font-size:15px;color:#B9C0C8}
+
+/* App-Seiten */
+.hinweis{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:rgb(255 255 255/.18);color:#fff;font-weight:500}
+.dran-kopf{background:#3F61D8}
+.motor-kopf{background:linear-gradient(110deg,#5B36DB 20%,#B42A96)}
+main>.app:first-child{padding-top:clamp(44px,5vw,72px)}
+.app>.bogen{width:min(100%,540px);justify-self:center;align-self:end}
+.dran-kopf,.motor-kopf{padding-bottom:0}
+.dran-kopf .text,.motor-kopf .text{padding-bottom:clamp(40px,9vw,128px)}
+.dran-kopf>.bogen{background:#D4DCF9}
+.motor-kopf>.bogen{background:linear-gradient(#F7A07A,#F2495F)}
+.motor-kopf>.bogen svg{position:absolute;inset:0;width:100%;height:100%}
+.mehr{background:var(--cream)}
+.mehr dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,96px);margin:48px 0 0}
+.mehr dt{font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.mehr dd{margin:10px 0 0}
+.bilder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:52px}
+.bilder figure{margin:0}
+.bilder .geraet{max-width:290px;margin-inline:auto}
+.bilder figcaption{margin-top:20px;text-align:center;font-weight:500}
+.hilfe{background:#FFFBF4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px clamp(32px,6vw,96px)}
+.hilfe .post{display:inline-block;margin-top:18px;font-size:21px;font-weight:600}
+.hilfe p{margin-top:18px}
+.hilfe details{border-bottom:1px solid #D9C9AE}
+.hilfe summary{padding:16px 0;font-size:19px;font-weight:500;cursor:pointer}
+.hilfe summary:focus-visible{outline:3px solid var(--navy)}
+.hilfe details p{margin:0 0 18px}
+.seiten{list-style:none;margin:0;padding:0}
+.seiten a{display:flex;align-items:center;min-height:62px;border-bottom:1px solid #D9C9AE;font-size:21px;font-weight:500;text-decoration:none}
+.seiten a:hover{text-decoration:underline}
+
+/* Rechtstexte */
+.recht{background:#FFFBF4}
+.recht main{max-width:720px;margin:auto;padding:64px 20px 96px}
+.recht h1{font-size:clamp(34px,6vw,52px);overflow-wrap:break-word;hyphens:auto}
+.recht h2{font-size:24px;margin:40px 0 10px}
+.recht main p{margin-top:12px}
+.recht address{font-style:normal}
+
+@media(max-width:860px){
+  body{font-size:17px}
+  .start,.app,.runden,.kontakt{grid-template-columns:minmax(0,1fr)}
+  .start{padding-top:28px;gap:36px;min-height:0}
+  .start .text{padding-bottom:0}
+  .start .text p,.app .lead,.arbeit>p,.kontakt p{font-size:19px}
+  .start .text p{margin-top:18px}
+  .start .knopf{margin-top:26px}
+  .duenen{height:20%}
+  .flug .text,.dran-kopf .text,.motor-kopf .text{padding-bottom:0}
+  .hilfe{grid-template-columns:minmax(0,1fr)}
+  .faecher{width:100%;max-width:520px;margin-inline:auto}
+  .runden .text{order:-1}
+  .gilt dl{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:36px}
+}
+@media(max-width:700px){
+  .mehr dl{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:36px}
+  .bilder{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;margin:36px calc(-1*var(--seite)) 0;padding:0 var(--seite) 30px}
+  .bilder figure{flex:0 0 66%;scroll-snap-align:center}
+  .tore{grid-template-columns:minmax(0,1fr);gap:52px;margin-top:40px}
+  .bogen{max-width:380px}
+  .fuss-seite .marke{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
