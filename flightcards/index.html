@@ -12,6 +12,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="../assets/tabs.css">
+<link rel="stylesheet" href="../assets/telefon.css">
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   // Nicht deutsche Browser bekommen die englische Seite, "?lang=de" bleibt deutsch.
@@ -50,16 +51,13 @@
       <li><b>Von häufig bis legendär.</b> Ein A320 ist häufig, eine 747 legendär.</li>
       <li><b>Dein Flugjahr.</b> Weltkarte, Kilometer und Länder auf einen Blick.</li>
     </ul>
+    <div class="wahl" role="group" aria-label="Bildschirm wechseln" hidden><button type="button" data-schirm="../assets/flightcards-sammlung.webp" aria-pressed="true">Sammlung</button><button type="button" data-schirm="../assets/flightcards-neu.webp" aria-pressed="false">Neue Karten</button><button type="button" data-schirm="../assets/flightcards-karte.webp" aria-pressed="false">Weltkarte</button></div>
     <div class="wege">
       <a class="knopf" href="https://apps.apple.com/de/app/flight-cards/id6821344792">Kostenlos im App Store</a>
       <a href="#hilfe">Support</a>
     </div>
   </div>
-  <div class="faecher">
-    <div class="geraet"><img src="../assets/flightcards-neu.webp" width="660" height="1435" alt="Drei neu freigeschaltete Karten nach einem Flug"></div>
-    <div class="geraet"><img src="../assets/flightcards-karte.webp" width="660" height="1435" alt="Weltkarte mit allen geflogenen Routen"></div>
-    <div class="geraet"><img src="../assets/flightcards-sammlung.webp" width="660" height="1435" alt="Sammlung mit 171 Karten"></div>
-  </div>
+  <div class="dreh" data-farbe="0x35507e"><div class="geraet"><img src="../assets/flightcards-sammlung.webp" width="660" height="1435" alt="Flight Cards auf dem iPhone"></div></div>
 </section>
 
 <section class="band mehr">
@@ -101,5 +99,7 @@
   </nav>
   <small>© 2026 Sandtor Studio</small>
 </footer>
+<script type="module" src="../assets/seite.js"></script>
+<script src="../assets/auf.js"></script>
 </body>
 </html>

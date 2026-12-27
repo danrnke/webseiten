@@ -12,6 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="../assets/tabs.css">
+<link rel="stylesheet" href="../assets/telefon.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -39,11 +40,12 @@
       <li><b>Schon etwas vor?</b> Dran zeigt dir beim Planen, welcher Termin im Weg ist.</li>
       <li><b>Verschoben?</b> Änderst du die Zeit im Kalender, übernimmt Dran sie.</li>
     </ul>
+    <div class="wahl" role="group" aria-label="Bildschirm wechseln" hidden><button type="button" data-schirm="../assets/dran-de.webp" aria-pressed="true">Woche</button><button type="button" data-schirm="../assets/dran-plan-de.webp" aria-pressed="false">Plan</button><button type="button" data-schirm="../assets/dran-verlauf-de.webp" aria-pressed="false">Verlauf</button></div>
     <div class="wege">
       <p class="hinweis">Noch nicht im App Store</p>
     </div>
   </div>
-  <div class="bogen"><div class="geraet"><img src="../assets/dran-de.webp" width="660" height="1434" alt="Dran mit der Trainingswoche"></div></div>
+  <div class="dreh" data-farbe="0xc9ced8"><div class="geraet"><img src="../assets/dran-de.webp" width="660" height="1435" alt="Dran mit der Trainingswoche"></div></div>
 </section>
 
 <section class="band mehr">
@@ -80,5 +82,7 @@
   </nav>
   <small>© 2026 Sandtor Studio</small>
 </footer>
+<script type="module" src="../assets/seite.js"></script>
+<script src="../assets/auf.js"></script>
 </body>
 </html>

@@ -20,11 +20,10 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .brand img { border-radius: 10px; }
 .lang { display: flex; align-items: center; min-height: 44px; }
 .intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
-.intro > div:not(.phone) { padding-block: 3rem 5rem; }
+.intro > div:not(.dreh) { padding-block: 3rem 5rem; }
 .intro p { font-size: 1.25rem; line-height: 1.5; }
-.phone { width: min(19rem, 78%); margin-inline: auto; padding: 9px; background: #071318; border-radius: 54px; box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 36px 70px rgba(4,16,22,.5); }
-.phone img { border-radius: 45px; }
-.hero .phone { margin-bottom: -9rem; }
+.crop .geraet { width: min(18.5rem, 78%); margin-inline: auto; }
+.hero .dreh { min-height: 40rem; margin-block: -3rem 0; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-block: 0; }
 .crop { height: 31rem; overflow: hidden; padding-top: 3.5rem; border-radius: 36px; }
 .a .crop { background: linear-gradient(160deg, var(--petrol), #0b4a57); }
@@ -41,7 +40,7 @@ footer nav a { display: flex; align-items: center; min-height: 44px; }
 footer p { margin-top: .5rem; }
 @media (max-width: 700px) {
   .intro, .row { grid-template-columns: minmax(0,1fr); gap: 2rem; }
-  .intro > div:not(.phone) { padding-block: 1.75rem 0; }
+  .intro > div:not(.dreh) { padding-block: 1.75rem 0; }
   .row > div:last-child { order: 2; }
   .b .crop { order: 0; }
   .crop { height: 26rem; padding-top: 2.5rem; }

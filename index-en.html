@@ -18,10 +18,18 @@
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/tabs.css">
+<link rel="stylesheet" href="assets/telefon.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="modulepreload" href="assets/start.js">
+<link rel="modulepreload" href="assets/telefon.js">
+<link rel="modulepreload" href="assets/three.js">
+<script>
+  // Mit WebGL und erlaubter Bewegung läuft die Startseite als Kamerafahrt, sonst als normale Seite.
+  if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 480px)').matches && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('kino');
+</script>
 </head>
 <body>
-<a class="sprung" href="#apps">Skip to content</a>
+<a class="sprung" href="#buehne">Skip to content</a>
 <div class="studio">
   <a class="marke" href="index-en.html"><img src="assets/schriftzug.svg" alt="Sandtor Studio" width="168" height="46"></a>
   <nav aria-label="Apps">
@@ -36,7 +44,29 @@
 <script src="assets/tabs.js"></script>
 
 <main>
-<section class="start">
+<div id="buehne" tabindex="-1">
+<div class="rahmen">
+<div class="hof" aria-hidden="true">
+<svg class="tor-gross" viewBox="287 202 450 620" aria-hidden="true">
+      <defs>
+        <clipPath id="t2"><path d="M287 822V427a225 225 0 0 1 450 0V822Z"/></clipPath>
+        <mask id="s2" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><path d="M890 130L610 190C330 250 340 440 512 512S694 774 414 834L134 894" fill="none" stroke="#000" stroke-width="38"/></mask>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CB8E"/><stop offset="1" stop-color="#E0A85C"/></linearGradient>
+        <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E8"/><stop offset="1" stop-color="#F0DDBF"/></linearGradient>
+      </defs>
+      <g clip-path="url(#t2)"><g mask="url(#s2)">
+        <path d="M287 822V427a225 225 0 0 1 450 0V822Z" fill="url(#g3)"/>
+        <path d="M890 130L610 190C330 250 340 440 512 512S694 774 414 834L134 894V900H900V150Z" fill="url(#g4)"/>
+      </g></g>
+    </svg>
+<svg class="duenen" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120C230 30 420 60 640 120S1130 30 1600 90V300H0Z" fill="#A98560"/>
+    <path d="M0 190C260 90 520 110 800 180S1330 130 1600 170V300H0Z" fill="#CF9F63"/>
+    <path d="M0 250C300 170 640 190 900 240S1400 200 1600 235V300H0Z" fill="#E9B872"/>
+  </svg>
+</div>
+<canvas id="telefon" aria-hidden="true"></canvas>
+<section class="szene start" data-schirm="assets/flightcards-sammlung.webp">
   <svg class="duenen" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 120C230 30 420 60 640 120S1130 30 1600 90V300H0Z" fill="#A98560"/>
     <path d="M0 190C260 90 520 110 800 180S1330 130 1600 170V300H0Z" fill="#CF9F63"/>
@@ -45,7 +75,7 @@
   <div class="text">
     <h1>iPhone apps for travel, training and everyday life.</h1>
     <p>Sandtor Studio makes apps that take on one job and leave your data with you. Two are on the App Store, three more are in the works.</p>
-    <a class="knopf" href="#apps">See the apps</a>
+    <a class="knopf" href="#buehne">See the apps</a>
   </div>
   <div class="buehne">
     <svg class="tor" viewBox="287 202 450 620" aria-hidden="true">
@@ -62,11 +92,13 @@
     </svg>
     <svg class="fuss" viewBox="0 0 840 115" preserveAspectRatio="none" aria-hidden="true"><path d="M0 115C160 50 260 34 420 40S690 60 840 115Z" fill="#E9B872"/><path d="M130 115C250 76 330 66 440 70S640 88 740 115Z" fill="#F0C687"/></svg>
     <div class="geraet"><img src="assets/flightcards-sammlung.webp" width="660" height="1435" alt="Flight Cards showing the card collection"></div>
-    <div class="geraet"><img src="assets/amrap-en.webp" width="660" height="1379" alt="AMRAP by DR during a workout"></div>
+    <div class="geraet"><img src="assets/amrap-en.webp" width="660" height="1435" alt="AMRAP by DR during a workout"></div>
   </div>
 </section>
 
-<section class="band app flug" id="apps">
+<section class="szene rechts" data-schirm="assets/flightcards-neu.webp">
+  <div class="welt w-flug"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><g stroke="#8FB4FF" stroke-opacity=".3" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round"><path d="M-60 760C320 180 980 60 1500 330"/><path d="M-60 860C420 520 900 480 1500 720"/><path d="M160 960C420 380 820 40 1180 -60"/></g><g class="flieger" fill="#fff"><path d="M0-34c5 0 7 7 7 14v14L40 14v8L7 12v16l10 8v6L0 37l-17 5v-6l10-8V12l-33 10v-8L-7-6v-14c0-7 2-14 7-14z" transform="rotate(90) scale(1.3)"/></g></svg></div>
+  <div class="bild"><div class="geraet"><img src="assets/flightcards-neu.webp" width="660" height="1435" loading="lazy" alt="Three new cards unlocked after a flight"></div></div>
   <div class="text">
     <div class="name"><img src="assets/icon-flightcards.webp" alt="" width="56" height="56">Flight Cards</div>
     <h2>Your flight log as a collector’s album</h2>
@@ -81,35 +113,10 @@
       <a href="flightcards/index-en.html">More about Flight Cards</a>
     </div>
   </div>
-  <div class="faecher">
-    <div class="geraet"><img src="assets/flightcards-neu.webp" width="660" height="1435" loading="lazy" alt="Three new cards unlocked after a flight"></div>
-    <div class="geraet"><img src="assets/flightcards-karte.webp" width="660" height="1435" loading="lazy" alt="World map with every route flown"></div>
-    <div class="geraet"><img src="assets/flightcards-sammlung.webp" width="660" height="1435" loading="lazy" alt="Collection with 171 cards"></div>
-  </div>
 </section>
 
-<section class="band app runden">
-  <div class="bild">
-    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="9" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="44" stroke="#16181C"/><circle cx="50" cy="50" r="44" stroke="#0A84FF" stroke-linecap="round" stroke-dasharray="193 84"/></g></svg>
-    <div class="geraet">
-      <div class="amrap" data-amrap data-rekord="Record 11" data-neu="New record" data-ziel="on pace for" data-um="Time’s up" data-pause="Pause" data-weiter="Resume">
-        <div class="innen">
-          <div class="zeile uhr" aria-hidden="true"><span>09:41</span><svg viewBox="0 0 66 13" fill="#fff"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><rect x="38" y=".5" width="24" height="12" rx="4"/><rect x="63.5" y="4.5" width="1.8" height="4" rx=".9"/></svg></div>
-          <div class="zeile titel" aria-hidden="true">AMRAP · 16 kg<span>Stop</span></div>
-          <div class="kreis"><svg viewBox="0 0 100 100" fill="none" stroke-width="8" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="#1A1A1A"/><circle data-bogen cx="50" cy="50" r="46" stroke="#0A84FF" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="187.87"/></svg><div><span><b data-zeit>4:12</b><span data-wort>remaining</span></span></div></div>
-          <div class="zaehler" data-zaehler>
-            <div class="wort">ROUNDS</div>
-            <div class="zahl" data-zahl aria-live="polite">9</div>
-            <div class="rekord" data-rekord>Record 11</div>
-            <div class="ziel" data-ziel>on pace for 13</div>
-          </div>
-          <button class="gross" type="button" data-plus><i aria-hidden="true">+</i>Round done</button>
-          <div class="klein"><button type="button" data-minus aria-label="Take one round back">−1</button><button type="button" data-pause>Pause</button></div>
-        </div>
-      </div>
-    </div>
-    <p class="probier">Tap the blue button, it counts.</p>
-  </div>
+<section class="szene" data-schirm="assets/amrap-en.webp" data-rekord="Record 11" data-neu="New record">
+  <div class="welt w-runden"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><g stroke-width="70" class="grossring"><circle cx="1022" cy="450" r="400" stroke="#141619"/><circle cx="1022" cy="450" r="400" stroke="#0A84FF" stroke-linecap="round" pathLength="100" stroke-dasharray="100" class="lauf"/></g></svg></div>
   <div class="text">
     <div class="name"><img src="assets/icon-amrap.webp" alt="" width="56" height="56">AMRAP by DR</div>
     <h2>Stop losing count</h2>
@@ -119,46 +126,64 @@
       <li><b>Records per weight.</b> 16 and 24 kilos are not the same workout.</li>
       <li><b>Every round measured.</b> Your fastest, your slowest and where you will land.</li>
     </ul>
+    <p class="tipp">Tap the blue button on the iPhone, it counts.</p>
     <div class="wege">
       <a class="knopf" href="https://apps.apple.com/app/amrap-by-dr/id6804255073">Free on the App Store</a>
       <a href="amrap/index-en.html">More about AMRAP</a>
     </div>
   </div>
+  <div class="bild"><div class="geraet"><img src="assets/amrap-en.webp" width="660" height="1435" loading="lazy" alt="AMRAP by DR during a workout"></div></div>
 </section>
 
-<section class="band arbeit">
-  <h2>In the works</h2>
-  <p>These three apps are not out yet. They will arrive when they are ready.</p>
-  <div class="tore">
-    <article class="dran"><a href="dran/index-en.html">
-      <div class="bogen"><div class="geraet"><img src="assets/dran-en.webp" width="660" height="1434" loading="lazy" alt="Dran showing the training week"></div></div>
-      <h3><img src="dran/icon.svg" alt="" width="44" height="44">Dran</h3>
-      <p>Plans your training week, adds it to your Apple Calendar and lets you tick off what is done.</p>
-    </a></article>
-    <article class="polster"><a href="polster/index-en.html">
-      <div class="bogen"><div class="geraet"><img src="polster/uebersicht-en.webp" width="720" height="1564" loading="lazy" alt="Polster showing what is left each month"></div></div>
-      <h3><img src="assets/icon-polster.webp" alt="" width="44" height="44">Polster</h3>
-      <p>Shows what is left at the end of the month and how much of it you can put aside for your next holiday.</p>
-    </a></article>
-    <article class="motor"><a href="motordiary/index-en.html">
-      <div class="bogen">
-        <svg viewBox="0 0 400 472" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle cx="292" cy="150" r="46" fill="#FF9A6B"/>
-          <path d="M0 300C90 230 170 250 240 290S350 270 400 250V472H0Z" fill="#8A35B8"/>
-          <path d="M0 352H400V472H0Z" fill="#1B1630"/>
-          <path d="M-10 424H410" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="34 28"/>
-          <g transform="translate(52 206) scale(1.5)">
+<section class="szene rechts" data-schirm="polster/uebersicht-en.webp">
+  <div class="welt w-polster"></div>
+  <div class="bild"><div class="geraet"><img src="polster/uebersicht-en.webp" width="660" height="1435" loading="lazy" alt="Polster showing what is left each month"></div></div>
+  <div class="text">
+    <div class="name"><img src="assets/icon-polster.webp" alt="" width="56" height="56">Polster</div>
+    <h2>What’s left at the end of the month?</h2>
+    <p class="lead">Enter income and costs once and see what you can put aside for your next holiday.</p>
+    <div class="wege">
+      <a class="knopf" href="polster/index-en.html">More about Polster</a>
+      <span>In the works</span>
+    </div>
+  </div>
+</section>
+
+<section class="szene" data-schirm="assets/dran-en.webp">
+  <div class="welt w-dran"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="44" stroke-linecap="round" aria-hidden="true"><g class="baender"><path d="M-80 760C260 700 520 980 860 640S1240 120 1560 190" stroke="#6E90FF"/><path d="M-80 830C260 770 520 1050 860 710S1240 190 1560 260" stroke="#FF7D9B"/><path d="M-80 900C260 840 520 1120 860 780S1240 260 1560 330" stroke="#B9CC4A"/><path d="M-80 970C260 910 520 1190 860 850S1240 330 1560 400" stroke="#E08BEA"/></g></svg></div>
+  <div class="text">
+    <div class="name"><img src="dran/icon.svg" alt="" width="56" height="56">Dran</div>
+    <h2>Plan your training week</h2>
+    <p class="lead">Decide when to do which sport, add the week to your Apple Calendar and check off what you have done.</p>
+    <div class="wege">
+      <a class="knopf" href="dran/index-en.html">More about Dran</a>
+      <span>In the works</span>
+    </div>
+  </div>
+  <div class="bild"><div class="geraet"><img src="assets/dran-en.webp" width="660" height="1435" loading="lazy" alt="Dran showing the training week"></div></div>
+</section>
+
+<section class="szene rechts" data-schirm="assets/motordiary-en.webp">
+  <div class="welt w-motor"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="600" cy="270" r="170" fill="#FF9A6B"/><path d="M0 640C260 500 520 560 760 660S1180 640 1440 690V900H0Z" fill="#8A2F9E"/><path d="M0 770H1440V900H0Z" fill="#1B1630"/><path d="M-20 822H1470" class="strich" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="70 60"/><g class="wagen"><g transform="translate(1175 697) scale(1.2)">
             <path fill="#fff" fill-rule="evenodd" d="M22 66L22 50C22 44 23 41 26 37L39 21C42 17 46 16 51 16L106 16C113 16 118 18 123 23L140 40L166 45C175 47 180 52 180 60L180 66C180 70 178 72 174 72L28 72C24 72 22 70 22 66ZM38 39L47 28C49 25.5 51 25 55 25L82 25L82 39ZM90 25L106 25C110 25 113 26 116 29L126 39L90 39Z"/>
             <g fill="#1B1630"><circle cx="56" cy="74" r="19.5"/><circle cx="144" cy="74" r="19.5"/></g>
             <g fill="none" stroke="#fff" stroke-width="6.5"><circle cx="56" cy="74" r="11.75"/><circle cx="144" cy="74" r="11.75"/></g>
-          </g>
-        </svg>
-      </div>
-      <h3><img src="assets/icon-motordiary.webp" alt="" width="44" height="44">Motordiary</h3>
-      <p>The service log for your car, motorcycle and scooter. Reminds you of inspections and oil changes and keeps receipts and costs.</p>
-    </a></article>
+          </g></g></svg></div>
+  <div class="bild"><div class="geraet"><img src="assets/motordiary-en.webp" width="660" height="1435" loading="lazy" alt="Motordiary showing what is due next"></div></div>
+  <div class="text">
+    <div class="name"><img src="assets/icon-motordiary.webp" alt="" width="56" height="56">Motordiary</div>
+    <h2>When was the last oil change?</h2>
+    <p class="lead">The service log for your car, motorcycle and scooter. Reminds you of inspections and oil changes and keeps receipts and costs.</p>
+    <div class="wege">
+      <a class="knopf" href="motordiary/index-en.html">More about Motordiary</a>
+      <span>In the works</span>
+    </div>
   </div>
 </section>
+<p class="zug-hinweis" aria-hidden="true">Scroll on or spin the iPhone</p>
+<nav class="punkte" aria-label="Jump to app"><a href="#buehne" aria-label="Start"></a><a href="#buehne" aria-label="Flight Cards"></a><a href="#buehne" aria-label="AMRAP"></a><a href="#buehne" aria-label="Polster"></a><a href="#buehne" aria-label="Dran"></a><a href="#buehne" aria-label="Motordiary"></a></nav>
+</div>
+</div>
 
 <section class="band gilt">
   <h2>True for every app</h2>
@@ -194,6 +219,7 @@
   </nav>
   <small>© 2026 Sandtor Studio</small>
 </footer>
-<script src="assets/amrap.js"></script>
+<script type="module" src="assets/start.js" onerror="document.documentElement.classList.remove('kino')"></script>
+<script src="assets/auf.js"></script>
 </body>
 </html>
