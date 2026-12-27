@@ -3,96 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMRAP by DR</title>
-<meta name="description" content="AMRAP by DR — round counter for training at home with one kettlebell.">
-<style>
-  :root {
-    --bg: #ffffff; --fg: #14161c; --muted: #5a6270; --rule: #e3e5ea;
-    --accent: #0a5bd3; --card: #f6f7f9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0d0f14; --fg: #e9ebf0; --muted: #98a0b0; --rule: #242832;
-            --accent: #6f9bff; --card: #161a22; }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
-  .sprache { text-align: right; font-size: .9rem; margin-bottom: 1.5rem; }
-  .sprache a { color: var(--muted); text-decoration: none; border: 1px solid var(--rule);
-               border-radius: 999px; padding: .3rem .8rem; }
-  .sprache a:hover { border-color: var(--accent); color: var(--accent); }
-  .mark { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
-  .mark svg { display: block; border-radius: 22%; flex: none; }
-  header { border-bottom: 1px solid var(--rule); padding-bottom: 2rem; margin-bottom: 2.5rem; }
-  h1 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; }
-  .sub { color: var(--muted); margin: .5rem 0 0; }
-  .lead { font-size: 1.15rem; line-height: 1.55; margin: 0 0 2.5rem; }
-  h2 { font-size: 1.1rem; letter-spacing: -.01em; margin: 2.25rem 0 .6rem; }
-  h3 { font-size: 1rem; margin: 1.75rem 0 .4rem; }
-  p { margin: 0 0 1rem; }
-  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-  li { margin-bottom: .4rem; }
-  a { color: var(--accent); }
-  .card { background: var(--card); border: 1px solid var(--rule); border-radius: .75rem;
-          padding: 1.25rem 1.4rem; margin: 1.5rem 0; }
-  .card p:last-child { margin-bottom: 0; }
-  .links { display: grid; gap: .6rem; }
-  .links a { display: flex; justify-content: space-between; align-items: center;
-    background: var(--card); border: 1px solid var(--rule); border-radius: .75rem;
-    padding: 1rem 1.25rem; text-decoration: none; color: var(--fg); }
-  .links a:hover { border-color: var(--accent); }
-  .links .pfeil { color: var(--muted); }
-  footer { border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-top: 1.5rem;
-           color: var(--muted); font-size: .9rem; }
-  footer a { color: var(--muted); }
-</style>
+<title>AMRAP by DR – Round counter</title>
+<meta name="description" content="AMRAP by DR: round counter for training at home with one kettlebell.">
+<link rel="canonical" href="https://sandtorstudio.com/amrap/index-en.html">
+<link rel="alternate" hreflang="de" href="https://sandtorstudio.com/amrap/">
+<link rel="alternate" hreflang="en" href="https://sandtorstudio.com/amrap/index-en.html">
+<meta name="theme-color" content="#14263A">
+<link rel="icon" href="../assets/icon-amrap.webp">
+<link rel="apple-touch-icon" href="../assets/icon-amrap.webp">
+<link rel="stylesheet" href="../assets/tabs.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try { localStorage.setItem('lang', 'en'); } catch {}</script>
 </head>
 <body>
-<div class="wrap">
-
-<div class="sprache"><a href="index.html?lang=de">Deutsch</a></div>
-
-<div class="mark">
-  <svg width="76" height="76" viewBox="0 0 1024 1024" fill="none" aria-hidden="true">
-    <rect width="1024" height="1024" fill="#000000"/>
-    <circle cx="512" cy="512" r="346" stroke="rgba(255,255,255,0.10)" stroke-width="104"/>
-    <circle cx="512" cy="512" r="346" stroke="#0A84FF" stroke-width="104" stroke-linecap="round" stroke-dasharray="1522 652" transform="rotate(-90 512 512)"/>
-    <path d="M410 416 C 410 311, 614 311, 614 416" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round"/>
-    <path d="M512 398 C 626 398, 698 486, 698 573 C 698 660, 626 714, 512 714 C 398 714, 326 660, 326 573 C 326 486, 398 398, 512 398 Z" fill="#FFFFFF"/>
-  </svg>
-  <div>
-    <h1>AMRAP by DR</h1>
-    <p class="sub">A round counter for training at home</p>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<div class="studio">
+  <a class="marke" href="../index-en.html"><img src="../assets/schriftzug.svg" alt="Sandtor Studio" width="168" height="46"></a>
+  <nav aria-label="Apps">
+    <a href="../flightcards/index-en.html"><img src="../assets/icon-flightcards.webp" alt="" width="26" height="26">Flight Cards</a>
+    <a href="../amrap/index-en.html" aria-current="page"><img src="../assets/icon-amrap.webp" alt="" width="26" height="26">AMRAP</a>
+    <a href="../polster/index-en.html"><img src="../assets/icon-polster.webp" alt="" width="26" height="26">Polster</a>
+    <a href="../dran/index-en.html"><img src="../dran/icon.svg" alt="" width="26" height="26">Dran</a>
+    <a href="../motordiary/index-en.html"><img src="../assets/icon-motordiary.webp" alt="" width="26" height="26">Motordiary</a>
+  </nav>
+  <a href="./?lang=de" lang="de" hreflang="de">Deutsch</a>
+</div>
+<script src="../assets/tabs.js"></script>
+<main id="inhalt">
+<section class="band app runden">
+  <div class="bild">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="9" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="44" stroke="#16181C"/><circle cx="50" cy="50" r="44" stroke="#0A84FF" stroke-linecap="round" stroke-dasharray="193 84"/></g></svg>
+    <div class="geraet">
+      <div class="amrap" data-amrap data-rekord="Record 11" data-neu="New record" data-ziel="on pace for" data-um="Time’s up" data-pause="Pause" data-weiter="Resume">
+        <div class="innen">
+          <div class="zeile uhr" aria-hidden="true"><span>09:41</span><svg viewBox="0 0 66 13" fill="#fff"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><rect x="38" y=".5" width="24" height="12" rx="4"/><rect x="63.5" y="4.5" width="1.8" height="4" rx=".9"/></svg></div>
+          <div class="zeile titel" aria-hidden="true">AMRAP · 16 kg<span>Stop</span></div>
+          <div class="kreis"><svg viewBox="0 0 100 100" fill="none" stroke-width="8" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="#1A1A1A"/><circle data-bogen cx="50" cy="50" r="46" stroke="#0A84FF" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="187.87"/></svg><div><span><b data-zeit>4:12</b><span data-wort>remaining</span></span></div></div>
+          <div class="zaehler" data-zaehler>
+            <div class="wort">ROUNDS</div>
+            <div class="zahl" data-zahl aria-live="polite">9</div>
+            <div class="rekord" data-rekord>Record 11</div>
+            <div class="ziel" data-ziel>on pace for 13</div>
+          </div>
+          <button class="gross" type="button" data-plus><i aria-hidden="true">+</i>Round done</button>
+          <div class="klein"><button type="button" data-minus aria-label="Take one round back">−1</button><button type="button" data-pause>Pause</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="probier">Tap the blue button, it counts.</p>
   </div>
-</div>
+  <div class="text">
+    <div class="name"><img src="../assets/icon-amrap.webp" alt="" width="56" height="56">AMRAP by DR</div>
+    <h1>Stop losing count</h1>
+    <p class="lead">One kettlebell, a fixed time, as many rounds as possible. The app keeps count so you don’t have to.</p>
+    <ul>
+      <li><b>One big button.</b> Tap it once after every round.</li>
+      <li><b>Records per weight.</b> 16 and 24 kilos are not the same workout.</li>
+      <li><b>Every round measured.</b> Your fastest, your slowest and where you will land.</li>
+    </ul>
+    <div class="wege">
+      <a class="knopf" href="https://apps.apple.com/app/amrap-by-dr/id6804255073">Free on the App Store</a>
+      <a href="#hilfe">Support</a>
+    </div>
+  </div>
+</section>
 
-<p class="lead">One kettlebell, a fixed time, as many rounds as possible. The app keeps count so you don't have to.</p>
+<section class="band mehr">
+  <h2>More than a counter</h2>
+  <dl>
+    <div><dt>Hear how much time is left</dt><dd>The ring changes colour for the last three minutes and again for the last one, with a sound each time.</dd></div>
+    <div><dt>Your workout</dt><dd>Change exercises, repetitions, duration and order as you like. Build as many workouts as you need.</dd></div>
+    <div><dt>A goal per week</dt><dd>Set how often you want to train. The app shows how far along you are and never tells you off.</dd></div>
+    <div><dt>Apple Health</dt><dd>Finished workouts can appear in the Health app if you like. AMRAP only writes and never reads health data.</dd></div>
+  </dl>
+</section>
 
-<h2>What it does</h2>
-<ul>
-  <li>One large button counts your rounds — nothing more to operate while you are out of breath.</li>
-  <li>The ring shows the time left and changes colour, with an audible signal at each change.</li>
-  <li>From the first minute on it projects where your current pace will land you.</li>
-  <li>Every weight and every workout keeps its own record.</li>
-  <li>Everything stays on your iPhone. No account, no server, no tracking.</li>
-</ul>
-
-<h2>Help and legal</h2>
-<div class="links">
-  <a href="support-en.html"><span>Support and common questions</span><span class="pfeil">&rarr;</span></a>
-  <a href="privacy-en.html"><span>Privacy policy</span><span class="pfeil">&rarr;</span></a>
-  <a href="imprint-en.html"><span>Legal notice</span><span class="pfeil">&rarr;</span></a>
-</div>
-
-<footer>
-  <p>Contact: <a href="mailto:hello@sandtorstudio.com">hello@sandtorstudio.com</a></p>
-  <p>Last updated: 26 August 2026</p>
+<section class="band hilfe" id="hilfe">
+  <div><h2>Support</h2><p>Question, bug or idea? Write to me. For bugs, your iPhone model and iOS version help me.</p><a class="post" href="mailto:hello@sandtorstudio.com">hello@sandtorstudio.com</a></div>
+  <ul class="seiten">
+    <li><a href="support-en.html">Common questions</a></li>
+    <li><a href="privacy-en.html">Privacy</a></li>
+    <li><a href="imprint-en.html">Legal notice</a></li>
+  </ul>
+</section>
+</main>
+<footer class="fuss-seite">
+  <a class="marke" href="../index-en.html"><img src="../assets/schriftzug.svg" alt="Sandtor Studio" width="205" height="56"></a>
+  <nav aria-label="Apps">
+    <a href="../flightcards/index-en.html">Flight Cards</a>
+    <a href="../amrap/index-en.html">AMRAP</a>
+    <a href="../polster/index-en.html">Polster</a>
+    <a href="../dran/index-en.html">Dran</a>
+    <a href="../motordiary/index-en.html">Motordiary</a>
+  </nav>
+  <nav aria-label="Legal">
+    <a href="../imprint-en.html">Legal notice</a>
+    <a href="../privacy-en.html">Privacy</a>
+    <a href="mailto:hello@sandtorstudio.com">Contact</a>
+  </nav>
+  <small>© 2026 Sandtor Studio</small>
 </footer>
-
-</div>
+<script src="../assets/amrap.js"></script>
 </body>
 </html>
