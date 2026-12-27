@@ -1,0 +1,49 @@
+/* Startseite: immer dunkel, mit den Farbflächen der App. */
+:root { color-scheme: dark; --ground: #123747; --petrol: #0e7c86; --orange: #e8642f; --red: #b23a48; --mint: #7fe3d0; --soft: rgba(255,255,255,.84); }
+* { box-sizing: border-box; min-width: 0; }
+html { background: #0c2430; }
+body { margin: 0; color: #fff; font: 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; border-radius: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { margin: 0; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 750; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); font-weight: 700; }
+p { margin: 1rem 0 0; color: var(--soft); max-width: 34rem; text-wrap: pretty; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.hero { overflow: hidden; background:
+  radial-gradient(circle at 88% 12%, var(--orange), transparent 46%),
+  radial-gradient(circle at 4% 92%, var(--red), transparent 44%),
+  radial-gradient(circle at 12% 0%, var(--petrol), transparent 58%), var(--ground); }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; }
+.brand { display: flex; align-items: center; gap: .7rem; min-height: 44px; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.brand img { border-radius: 10px; }
+.lang { display: flex; align-items: center; min-height: 44px; }
+.intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+.intro > div:not(.phone) { padding-block: 3rem 5rem; }
+.intro p { font-size: 1.25rem; line-height: 1.5; }
+.phone { width: min(19rem, 78%); margin-inline: auto; padding: 9px; background: #071318; border-radius: 54px; box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 36px 70px rgba(4,16,22,.5); }
+.phone img { border-radius: 45px; }
+.hero .phone { margin-bottom: -9rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-block: 0; }
+.crop { height: 31rem; overflow: hidden; padding-top: 3.5rem; border-radius: 36px; }
+.a .crop { background: linear-gradient(160deg, var(--petrol), #0b4a57); }
+.b .crop { background: linear-gradient(160deg, var(--orange), #a63a33); }
+.c .crop { background: linear-gradient(160deg, var(--red), #64283f); }
+.b .crop { order: 2; }
+.rows { display: grid; gap: 5rem; padding-block: 5.5rem; }
+.private { background: var(--mint); color: #0c2430; }
+.private .wrap { padding-block: 4rem; }
+.private p { color: #0c2430; }
+footer .wrap { padding-block: 2rem 3rem; font-size: .95rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+footer nav a { display: flex; align-items: center; min-height: 44px; }
+footer p { margin-top: .5rem; }
+@media (max-width: 700px) {
+  .intro, .row { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .intro > div:not(.phone) { padding-block: 1.75rem 0; }
+  .row > div:last-child { order: 2; }
+  .b .crop { order: 0; }
+  .crop { height: 26rem; padding-top: 2.5rem; }
+  .rows { gap: 3.5rem; padding-block: 3.5rem; }
+}
