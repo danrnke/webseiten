@@ -1,12 +1,14 @@
-// Das drehbare iPhone. Maße in Zentimetern, der Ursprung liegt in der Mitte.
+// Ein drehbares, neutrales Telefon. Maße in Zentimetern, der Ursprung liegt in der Mitte.
+// Bewusst ohne Merkmale eines bestimmten Herstellers (Apples Regeln erlauben nur
+// Originalbilder von Apple oder allgemeine Geräte): keine Insel, Tasten oder Kameras.
 import * as T from './three.js';
 
-const B = 7.19, H = 15, D = 0.88, RUND = 1.28, KANTE = 0.17, RAND = 0.3;
+const B = 7.19, H = 15, D = 0.88, RUND = 0.8, KANTE = 0.17, RAND = 0.3;
 const TAU = Math.PI * 2;
 
-/* Umriss mit den weichen Ecken des iPhones, dazu die Richtung nach außen. */
+/* Umriss mit runden Ecken, dazu die Richtung nach außen. */
 function umriss(b, h, r, stufen = 26) {
-  const punkte = [], n = 2.35;
+  const punkte = [], n = 2;
   for (let ecke = 0; ecke < 4; ecke++) {
     const mx = (ecke === 0 || ecke === 3 ? 1 : -1) * (b / 2 - r);
     const my = (ecke < 2 ? 1 : -1) * (h / 2 - r);
@@ -120,51 +122,18 @@ export class Telefon {
     this.metall = new T.MeshStandardMaterial({ color: 0xd6b684, metalness: 1, roughness: 0.3 });
     this.ruecken = new T.MeshStandardMaterial({ color: 0xd6b684, metalness: 0.75, roughness: 0.46 });
     const schwarz = new T.MeshStandardMaterial({ color: 0x040405, metalness: 0, roughness: 0.25, envMap: this.szene.environment, envMapIntensity: 0.12 });
-    const fuge = new T.MeshStandardMaterial({ color: 0x55585e, metalness: 0.2, roughness: 0.7 });
 
     neu(koerper(B, H, RUND, D, KANTE), this.metall);
     // Vorderseite
     const glasB = B - 2 * KANTE + 0.1, glasH = H - 2 * KANTE + 0.1, glasR = RUND - KANTE + 0.05;
     neu(flaeche(glasB, glasH, glasR), schwarz, 0, 0, D / 2 + 0.004);
-    this.bildschirm = neu(flaeche(B - 2 * RAND, H - 2 * RAND, RUND - RAND + 0.06), new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false }), 0, 0, D / 2 + 0.012);
-    neu(flaeche(2.0, 0.58, 0.29), new T.MeshBasicMaterial({ color: 0x000000 }), 0, H / 2 - RAND - 0.52, D / 2 + 0.018);
-    neu(new T.CircleGeometry(0.13, 24), new T.MeshBasicMaterial({ color: 0x0b1024 }), 0.7, H / 2 - RAND - 0.52, D / 2 + 0.022);
+    this.bildschirm = neu(flaeche(B - 2 * RAND, H - 2 * RAND, RUND - RAND + 0.04), new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false }), 0, 0, D / 2 + 0.012);
     neu(flaeche(glasB, glasH, glasR), new T.MeshStandardMaterial({ color: 0x000000, roughness: 0.09, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMap: this.szene.environment, envMapIntensity: 0.16 }), 0, 0, D / 2 + 0.03);
 
     // Rückseite
     const hinten = (geo, mat, x, y, z) => { const m = neu(geo, mat, x, y, -z); m.rotation.y = Math.PI; return m; };
     hinten(flaeche(B - 2 * KANTE + 0.02, H - 2 * KANTE + 0.02, RUND - KANTE), this.ruecken, 0, 0, D / 2 + 0.002);
-    const ky = H / 2 - 1.95;
-    neu(koerper(6.55, 3.1, 1.15, 0.34, 0.13), this.metall, 0, ky, -D / 2 - 0.1);
-    hinten(flaeche(6.31, 2.86, 1.03), this.ruecken, 0, ky, D / 2 + 0.272);
-    const dunkel = new T.MeshStandardMaterial({ color: 0x05060a, roughness: 0.1, envMap: this.szene.environment, envMapIntensity: 0.3 });
-    const tief = new T.MeshStandardMaterial({ color: 0x141a3a, roughness: 0.05, metalness: 0.5, envMap: this.szene.environment, envMapIntensity: 0.4 });
-    for (const [x, y] of [[2.3, 0.72], [2.3, -0.72], [1.0, 0]]) {
-      const ring = neu(new T.CylinderGeometry(0.7, 0.72, 0.3, 64, 1), this.metall, x, ky + y, -D / 2 - 0.36);
-      ring.rotation.x = Math.PI / 2;
-      hinten(new T.CircleGeometry(0.6, 48), dunkel, x, ky + y, D / 2 + 0.515);
-      hinten(new T.RingGeometry(0.33, 0.37, 48), fuge, x, ky + y, D / 2 + 0.519);
-      hinten(new T.CircleGeometry(0.25, 40), tief, x, ky + y, D / 2 + 0.521);
-      hinten(new T.CircleGeometry(0.05, 16), new T.MeshBasicMaterial({ color: 0x9fb4ff }), x + 0.09, ky + y + 0.1, D / 2 + 0.523);
-    }
-    hinten(new T.CircleGeometry(0.3, 40), new T.MeshStandardMaterial({ color: 0xfff3d6, roughness: 0.5, emissive: 0x332a18 }), -2.4, ky + 0.75, D / 2 + 0.276);
-    hinten(new T.CircleGeometry(0.28, 40), dunkel, -2.4, ky - 0.75, D / 2 + 0.276);
-    hinten(new T.CircleGeometry(0.06, 16), dunkel, -2.4, ky, D / 2 + 0.276);
     hinten(new T.PlaneGeometry(2.3, 2.3), new T.MeshStandardMaterial({ map: logoBild(), transparent: true, metalness: 1, roughness: 0.16 }), 0, -0.7, D / 2 + 0.008);
-
-    // Tasten, Antennenstreifen und USB-C
-    const taste = (x, y, l) => { const m = neu(koerper(0.36, l, 0.17, 0.2, 0.05), this.metall, x, y, 0); m.rotation.y = Math.PI / 2; };
-    taste(-B / 2, 4.1, 0.85); taste(-B / 2, 2.55, 1.35); taste(-B / 2, 0.85, 1.35); taste(B / 2, 2.0, 2.2);
-    for (const s of [-1, 1]) {
-      neu(new T.BoxGeometry(0.02, 0.11, D - 2 * KANTE + 0.1), fuge, s * B / 2, H / 2 - 1.75, 0);
-      neu(new T.BoxGeometry(0.02, 0.11, D - 2 * KANTE + 0.1), fuge, s * B / 2, -H / 2 + 1.75, 0);
-      for (let i = 0; i < 5; i++) {
-        const loch = neu(new T.CircleGeometry(0.07, 16), dunkel, s * (1.15 + i * 0.27), -H / 2 - 0.003, 0);
-        loch.rotation.x = Math.PI / 2;
-      }
-    }
-    const usb = neu(flaeche(0.95, 0.32, 0.15), dunkel, 0, -H / 2 - 0.003, 0);
-    usb.rotation.x = Math.PI / 2;
   }
 
   /* Ziehen dreht, loslassen lässt ausschwingen; ein kurzer Tipp meldet die Stelle auf dem Bildschirm. */
@@ -215,7 +184,7 @@ export class Telefon {
     strahl.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), this.kamera);
     const alle = strahl.intersectObject(this.geraet, true);
     if (!alle.length) return null;
-    // Glas und Insel liegen vor dem Bildschirm, der Tipp gilt trotzdem ihm.
+    // Das Glas liegt vor dem Bildschirm, der Tipp gilt trotzdem ihm.
     return alle.find(t => t.object === this.bildschirm && t.distance - alle[0].distance < 0.1) || alle[0];
   }
 
