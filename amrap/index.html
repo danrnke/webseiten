@@ -17,11 +17,7 @@
 <script>
   // Nicht deutsche Browser bekommen die englische Seite, "?lang=de" bleibt deutsch.
   {
-    let sprache = navigator.language || 'en';
-    try {
-      if (location.search.includes('lang=de')) localStorage.setItem('lang', 'de');
-      sprache = localStorage.getItem('lang') || sprache;
-    } catch {}
+    const sprache = navigator.language || 'en';
     if (!location.search.includes('lang=de') && !sprache.toLowerCase().startsWith('de')) location.replace('index-en.html' + location.hash);
   }
 </script>
