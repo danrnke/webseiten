@@ -17,11 +17,7 @@
 <script>
   // Nicht deutsche Browser bekommen die englische Seite, "?lang=de" bleibt deutsch.
   {
-    let sprache = navigator.language || 'en';
-    try {
-      if (location.search.includes('lang=de')) localStorage.setItem('lang', 'de');
-      sprache = localStorage.getItem('lang') || sprache;
-    } catch {}
+    const sprache = navigator.language || 'en';
     if (!location.search.includes('lang=de') && !sprache.toLowerCase().startsWith('de')) location.replace('index-en.html' + location.hash);
   }
 </script>
@@ -78,7 +74,7 @@
     <details><summary>Warum fehlt der Flugzeugtyp?</summary><p>Welches Flugzeug einen Flug geflogen ist, ist nicht immer öffentlich verfügbar. Die App schlägt dir passende Typen aus der Flotte der Airline vor, du kannst ihn jederzeit selbst wählen oder ändern.</p></details>
     <details><summary>Wie lösche ich meine Daten?</summary><p>Einzelne Flüge löschst du in der Flugdetailansicht. Alle iCloud-Daten entfernst du in den iPhone-Einstellungen unter Apple-ID › iCloud › Speicher verwalten.</p></details>
     <ul class="seiten">
-      <li><a href="privacy.html">Datenschutz</a></li>
+      <li><a href="privacy.html?lang=de">Datenschutz</a></li>
     </ul>
   </div>
 </section>
