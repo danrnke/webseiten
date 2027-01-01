@@ -19,13 +19,12 @@
 <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/tabs.css">
 <link rel="stylesheet" href="assets/telefon.css">
+<link rel="stylesheet" href="assets/bewegung.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="modulepreload" href="assets/start.js">
-<link rel="modulepreload" href="assets/telefon.js">
-<link rel="modulepreload" href="assets/three.js">
 <script>
-  // Mit WebGL und erlaubter Bewegung läuft die Startseite als Kamerafahrt, sonst als normale Seite.
-  if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 480px)').matches && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('kino');
+  // Mit erlaubter Bewegung läuft die Startseite als Kamerafahrt, sonst als normale Seite.
+  if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 480px)').matches) document.documentElement.classList.add('kino');
 </script>
 </head>
 <body>
@@ -67,7 +66,6 @@
     <path d="M0 250C300 170 640 190 900 240S1400 200 1600 235V300H0Z" fill="#E9B872"/>
   </svg>
 </div>
-<canvas id="telefon" aria-hidden="true"></canvas>
 <section class="szene start" data-schirm="assets/flightcards-sammlung.webp">
   <svg class="duenen" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 120C230 30 420 60 640 120S1130 30 1600 90V300H0Z" fill="#A98560"/>
@@ -128,7 +126,7 @@
       <li><b>Rekorde pro Gewicht.</b> 16 und 24 Kilo sind nicht dasselbe Training.</li>
       <li><b>Jede Runde gemessen.</b> Mit der schnellsten, der langsamsten und einer Hochrechnung.</li>
     </ul>
-    <p class="tipp">Tipp auf dem iPhone auf den blauen Knopf, er zählt.</p>
+    <p class="tipp">Tipp auf den blauen Knopf, er zählt.</p>
     <div class="wege">
       <a class="store" href="https://apps.apple.com/de/app/amrap-by-dr/id6804255073"><img src="assets/store-de.svg" alt="Laden im App Store" width="144" height="48"></a>
       <a href="amrap/?lang=de">Mehr zu AMRAP</a>
@@ -180,7 +178,7 @@
     </div>
   </div>
 </section>
-<p class="zug-hinweis" aria-hidden="true">Scroll weiter oder dreh das iPhone</p>
+<p class="zug-hinweis" aria-hidden="true">Scroll weiter</p>
 <nav class="punkte" aria-label="Zu den Apps"><a href="#buehne" aria-label="Anfang"></a><a href="#buehne" aria-label="Flight Cards"></a><a href="#buehne" aria-label="AMRAP"></a><a href="#buehne" aria-label="Polster"></a><a href="#buehne" aria-label="Dran"></a><a href="#buehne" aria-label="Motordiary"></a></nav>
 </div>
 </div>
@@ -217,7 +215,7 @@
     <a href="datenschutz.html">Datenschutz</a>
     <a href="mailto:hello@sandtorstudio.com">Kontakt</a>
   </nav>
-  <small>© 2026 Sandtor Studio. App Store und Apple sind Marken von Apple Inc., eingetragen in den USA und anderen Ländern. Das Apple-Logo ist eine Marke von Apple Inc.</small>
+  <small>© 2026 Sandtor Studio. App Store, Apple und iPhone sind Marken von Apple Inc., eingetragen in den USA und anderen Ländern. Das Apple-Logo ist eine Marke von Apple Inc.</small>
 </footer>
 <script type="module" src="assets/start.js" onerror="document.documentElement.classList.remove('kino')"></script>
 <script src="assets/auf.js"></script>

@@ -35,7 +35,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offse
 .buehne .geraet{position:absolute;bottom:4.5%;width:29.5%}
 .buehne .geraet:nth-of-type(1){left:2%}
 .buehne .geraet:nth-of-type(2){right:2%}
-/* Kinofassung der Startseite: das 3D-iPhone geht durch das Tor und dreht sich von App zu App */
+/* Kinofassung der Startseite: das Bildschirme kommen auf die Art jeder App durch das Tor */
 .szene{position:relative;overflow:clip;color:#fff}
 .szene:not(.start){padding:clamp(72px,9vw,128px) var(--innen)}
 .szene .welt{position:absolute;inset:0;z-index:0;overflow:hidden}
@@ -62,7 +62,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offse
 .welt .wagen{transform:translateX(calc(var(--w,0)*900px))}
 .tipp{margin-top:18px;color:#6FB4FF;font-size:18px}
 html:not(.kino) .tipp{display:none}
-#telefon,.punkte,.kante{display:none}
+.punkte,.kante{display:none}
 .kante{position:absolute;z-index:6;left:0;right:0;height:6px}
 .kante.oben{top:0;background:var(--oben,var(--navy))}
 .kante.unten{bottom:0;background:var(--unten,var(--sand))}
@@ -70,10 +70,13 @@ html:not(.kino) .tipp{display:none}
 .kino .studio{z-index:20;position:sticky;top:0}
 .kino .rahmen{position:sticky;top:74px;height:calc(100vh - 74px);height:calc(100svh - 74px);min-height:500px;overflow:hidden;background:var(--navy)}
 .kino .szene,.kino .szene:not(.start){position:static;display:block;padding:0;min-height:0;overflow:visible;background:none}
-.kino .szene>.bild,.kino .buehne{display:none}
+/* In der Kinofassung stehen die Bildschirme frei in der Bühne, start.js setzt Platz und Größe */
+.kino .szene>.bild,.kino .buehne{position:absolute;z-index:3;width:var(--breit,280px);max-width:none;aspect-ratio:660/1435;margin:0;translate:-50% -50%;visibility:hidden;display:grid}
+.kino .szene .bild>.geraet,.kino .buehne>.geraet{position:relative;inset:auto;width:100%;align-self:start}
+.kino .buehne>.tor,.kino .buehne>.fuss,.kino .buehne>.geraet:nth-of-type(2),.kino .runden .ring{display:none}
+.kino .buehne>.geraet:nth-of-type(1){left:auto}
 .kino .szene .welt{z-index:1;will-change:clip-path}
 .kino .szene:not(.start) .welt{visibility:hidden}
-.kino #telefon{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:pan-y}
 .kino .szene .text{position:absolute;z-index:4;pointer-events:none;top:50%;translate:0 -50%;left:var(--innen);width:min(500px,40vw);max-width:none;padding:0;will-change:transform,opacity}
 .kino .szene.rechts .text{left:auto;right:var(--innen)}
 .kino .szene:not(.start) .text{visibility:hidden}
@@ -82,15 +85,15 @@ html:not(.kino) .tipp{display:none}
 .kino .hof .tor-gross{position:absolute;bottom:12%;left:71%;height:74%;translate:-50% 0;transform-origin:50% 100%}
 .kino .hof .duenen{z-index:auto;height:32%}
 .hof{display:none}.kino .hof{display:block}
-.kino .punkte{position:absolute;z-index:5;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;gap:2px}
+.kino .punkte{position:absolute;z-index:5;right:max(6px,env(safe-area-inset-right));top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:2px}
 .punkte a{width:34px;height:34px;display:grid;place-content:center}
-.punkte a::before{content:"";width:9px;height:9px;border-radius:5px;background:rgb(255 255 255/.45);transition:width .3s,background .3s}
-.punkte a[aria-current]::before{width:26px;background:#fff}
+.punkte a::before{content:"";width:9px;height:9px;border-radius:5px;background:rgb(255 255 255/.45);transition:height .3s,background .3s}
+.punkte a[aria-current]::before{height:26px;background:#fff}
 .zug-hinweis{position:absolute;z-index:4;bottom:62px;left:71%;translate:-50% 0;margin:0;padding:6px 16px;border-radius:18px;background:rgb(20 38 58/.72);color:var(--cream);font-size:16px;pointer-events:none;display:none}
 .kino .zug-hinweis{display:block}
 @media(max-width:860px){
   .szene:not(.start){grid-template-columns:minmax(0,1fr)}
-  .kino .szene .text,.kino .szene.rechts .text{left:var(--seite);right:var(--seite);width:auto;top:auto;translate:none;bottom:66px;text-align:center}
+  .kino .szene .text,.kino .szene.rechts .text{left:var(--seite);right:var(--seite);width:auto;top:auto;translate:none;bottom:28px;text-align:center}
   .kino .szene .name{justify-content:center;margin-bottom:12px;font-size:19px}
   .kino .szene .name img{width:36px;height:36px;border-radius:9px}
   .kino .szene ul,.kino .tipp{display:none}
