@@ -1,48 +1,38 @@
-// App-Seiten: ein iPhone zum Drehen, die Knöpfe wechseln den Bildschirm.
+// App-Seiten: der Bildschirm kommt auf die Art der App herein, die Knöpfe wechseln ihn.
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-async function los(feld) {
-  const { Telefon } = await import('./telefon.js');
-  const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-hidden', 'true');
-  feld.prepend(canvas);
-  const t = new Telefon(canvas), knoepfe = [...document.querySelectorAll('.wahl button')];
-  t.farbe(Number(feld.dataset.farbe));
-  let naechste = await t.laden(feld.querySelector('img').src);
-  t.zeigen(naechste);
-  let drehung = -Math.PI * 2, ziel = 0, alt = 0, wach = false, sichtbar = true;
-
-  function malen(jetzt) {
-    const dt = Math.min(0.05, Math.max(0, (jetzt - alt) / 1000 || 0.016));
-    alt = jetzt;
-    drehung += (ziel - drehung) * (1 - Math.exp(-dt * 3.6));
-    if (Math.abs(ziel - drehung) < 0.001) drehung = ziel;
-    // Gewechselt wird, während die Rückseite zu sehen ist.
-    if (ziel - drehung < Math.PI) t.zeigen(naechste);
-    const gross = Math.min(t.sichtH * 0.86 / 15, t.sichtB * 0.62 / 7.2), schritt = scrollY / innerHeight;
-    const selbst = t.malen({ gross, dreh: drehung - 0.4 + schritt * 0.7, kipp: 0.05 + schritt * 0.1, roll: -0.03 }, dt);
-    if (sichtbar && (selbst || drehung !== ziel)) requestAnimationFrame(malen);
-    else wach = false;
-  }
-  function wecken() { if (!wach && sichtbar) { wach = true; alt = performance.now(); requestAnimationFrame(malen); } }
-  t.wecken = wecken;
-  knoepfe.forEach(k => {
-    t.laden(k.dataset.schirm);
-    k.addEventListener('click', async () => {
-      knoepfe.forEach(x => x.setAttribute('aria-pressed', x === k));
-      naechste = await t.laden(k.dataset.schirm);
-      ziel += Math.PI * 2;
-      wecken();
-    });
-  });
-  if (knoepfe.length) knoepfe[0].parentElement.hidden = false;
-  new IntersectionObserver(([x]) => { sichtbar = x.isIntersecting; wecken(); }).observe(feld);
-  new ResizeObserver(() => { t.groesse(); wecken(); }).observe(canvas);
-  addEventListener('scroll', wecken, { passive: true });
-  canvas.addEventListener('webglcontextlost', () => feld.classList.remove('an'));
-  t.groesse();
-  feld.classList.add('an');
-  wecken();
-}
 const feld = document.querySelector('.dreh');
-if (feld && !ruhig) los(feld).catch(f => { console.warn(f); feld.classList.remove('an'); });
+const ARTEN = { flightcards: 'flug', amrap: 'amrap', polster: 'polster', dran: 'dran', motordiary: 'motor' };
+const WECHSEL = {
+  flug: [{ transform: 'perspective(1200px) rotateY(0)' }, { transform: 'perspective(1200px) rotateY(90deg)' }, { transform: 'perspective(1200px) rotateY(-90deg)' }, { transform: 'perspective(1200px) rotateY(0)' }],
+  dran: [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-14%)', opacity: 0 }, { transform: 'translateY(14%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+  sonst: [{ opacity: 1 }, { opacity: 0, transform: 'scale(.95)' }, { opacity: 0, transform: 'scale(.95)' }, { opacity: 1 }]
+};
+
+async function los(art) {
+  const { bewegung } = await import('./bewegung.js');
+  const geraet = feld.querySelector('.geraet'), bild = geraet.querySelector('img');
+  // Auf der App-Seite wählen die Knöpfe den Bildschirm, deshalb ohne zusätzliche Blätter.
+  const eigen = feld.querySelector('.wahl, button') || document.querySelector('.wahl button');
+  if (!eigen) {
+    const b = bewegung(feld, art, { rekord: 'Rekord 11', neu: 'Rekord geknackt' });
+    new IntersectionObserver(([x]) => b.setze(x.isIntersecting), { threshold: 0.35 }).observe(feld);
+  }
+  const knoepfe = [...document.querySelectorAll('.wahl button')];
+  knoepfe.forEach(k => k.addEventListener('click', () => {
+    knoepfe.forEach(x => x.setAttribute('aria-pressed', x === k));
+    geraet.animate(WECHSEL[art] || WECHSEL.sonst, { duration: 620, easing: 'ease-in-out' });
+    setTimeout(() => { bild.src = k.dataset.schirm; }, 300);
+  }));
+  if (knoepfe.length) knoepfe[0].parentElement.hidden = false;
+}
+const art = ARTEN[location.pathname.split('/').filter(Boolean).find(t => t in ARTEN)];
+if (feld && art) {
+  if (ruhig) {
+    const knoepfe = [...document.querySelectorAll('.wahl button')];
+    knoepfe.forEach(k => k.addEventListener('click', () => {
+      knoepfe.forEach(x => x.setAttribute('aria-pressed', x === k));
+      feld.querySelector('img').src = k.dataset.schirm;
+    }));
+    if (knoepfe.length) knoepfe[0].parentElement.hidden = false;
+  } else los(art).catch(f => console.warn(f));
+}
