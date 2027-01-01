@@ -85,15 +85,15 @@ html:not(.kino) .tipp{display:none}
 .kino .hof .tor-gross{position:absolute;bottom:12%;left:71%;height:74%;translate:-50% 0;transform-origin:50% 100%}
 .kino .hof .duenen{z-index:auto;height:32%}
 .hof{display:none}.kino .hof{display:block}
-.kino .punkte{position:absolute;z-index:5;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;gap:2px}
+.kino .punkte{position:absolute;z-index:5;right:max(6px,env(safe-area-inset-right));top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:2px}
 .punkte a{width:34px;height:34px;display:grid;place-content:center}
-.punkte a::before{content:"";width:9px;height:9px;border-radius:5px;background:rgb(255 255 255/.45);transition:width .3s,background .3s}
-.punkte a[aria-current]::before{width:26px;background:#fff}
+.punkte a::before{content:"";width:9px;height:9px;border-radius:5px;background:rgb(255 255 255/.45);transition:height .3s,background .3s}
+.punkte a[aria-current]::before{height:26px;background:#fff}
 .zug-hinweis{position:absolute;z-index:4;bottom:62px;left:71%;translate:-50% 0;margin:0;padding:6px 16px;border-radius:18px;background:rgb(20 38 58/.72);color:var(--cream);font-size:16px;pointer-events:none;display:none}
 .kino .zug-hinweis{display:block}
 @media(max-width:860px){
   .szene:not(.start){grid-template-columns:minmax(0,1fr)}
-  .kino .szene .text,.kino .szene.rechts .text{left:var(--seite);right:var(--seite);width:auto;top:auto;translate:none;bottom:66px;text-align:center}
+  .kino .szene .text,.kino .szene.rechts .text{left:var(--seite);right:var(--seite);width:auto;top:auto;translate:none;bottom:28px;text-align:center}
   .kino .szene .name{justify-content:center;margin-bottom:12px;font-size:19px}
   .kino .szene .name img{width:36px;height:36px;border-radius:9px}
   .kino .szene ul,.kino .tipp{display:none}

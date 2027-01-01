@@ -30,7 +30,7 @@ async function los() {
     const h = rahmen.clientHeight, b = rahmen.clientWidth, schmal = innerWidth <= 860;
     frei = szenen.map((el, i) => {
       const text = $('.text', el);
-      return i ? [20, h - 66 - text.offsetHeight - 18] : [text.offsetTop + text.offsetHeight + 22, h - 60];
+      return i ? [20, h - 28 - text.offsetHeight - 18] : [text.offsetTop + text.offsetHeight + 22, h - 60];
     });
     bilder.forEach((el, i) => {
       const [oben, unten] = frei[i], seite = szenen[i].classList.contains('rechts') ? -1 : 1;
